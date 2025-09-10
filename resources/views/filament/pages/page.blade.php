@@ -7,9 +7,17 @@
     <section class="banner">
       <div class="flexslider">
         <ul class="slides">
+          @php
+            
+          @endphp
+           @if(!empty($homepage_banners))
+              @foreach ($homepage_banners as $banner)
           <li class="slides__item">
-            <img src="./assets/img/Rounak bg img1.jpg" alt="mount_website"
+           
+                 <img src="{{ asset('/storage/'.$banner['image']) }}" alt="mount_website"
                 style="width: 100%; height: 500px; object-fit: cover;" />
+            
+           
 
             <div class="slides__item--content">
               <div class="uk-container">
@@ -18,7 +26,9 @@
               </div>
             </div>
           </li>
-          <li class="slides__item">
+            @endforeach
+            @endif
+          {{-- <li class="slides__item">
             <img src="./assets/img/Rounak bg img3.jpg" alt="mount_website"
                  style="width: 100%; height: 500px; object-fit: cover;" />
             <div class="slides__item--content">
@@ -27,7 +37,7 @@
               </div>
             </div>
       </div>
-      </li>
+      </li> --}}
       </ul>
       </div>
 

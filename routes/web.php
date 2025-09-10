@@ -11,7 +11,12 @@ Route::get('/', function () {
     Setting::where('key', 'home')->value('value'),
     true
 );
-    return view('filament/pages/page',compact('home'));
+      $homeb = json_decode(
+    Setting::where('key', 'homepage_banners')->value('value'),
+    true
+);
+// dd($homeb);
+    return view('filament/pages/page',compact('home','homeb'));
 });
 Route::get('/events',function(){
      $events = json_decode(
@@ -68,4 +73,12 @@ Route::get('/contact',function(){
 );
 // dd($contact);
 return view('filament.pages.contact',compact('contact'));
+});
+Route::get('/publication',function(){
+//       $contact = json_decode(
+//     Setting::where('key', 'contact')->value('value'),
+//     true
+// );
+// dd($contact);
+return view('filament.pages.publication');
 });

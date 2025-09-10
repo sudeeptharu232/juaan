@@ -6,16 +6,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CIGP</title>
 
-  <link rel="stylesheet" href="./assets/css/uikit.min.css" />
-  <link rel="stylesheet" href="./assets/css/flexslider.css" />
-  <link rel="stylesheet" href="./assets/css/lib.css" />
-  <link rel="stylesheet" href="./assets/css/lineIcon.css" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/uikit.min.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/flexslider.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/lib.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/lineIcon.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/contact.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/mmenu.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/uikit.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/uikit.min.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/owl-carousel.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/fancybox.min.css') }}" />
   <link
     rel="stylesheet"
-    href="./assets/css/material-design-iconic-font.css" />
-  <link rel="stylesheet" href="./assets/css/owl.carousel.min.css" />
-  <link rel="stylesheet" href="./assets/css/style.css" />
-  <link rel="stylesheet" href="./assets/css/responsive.css" />
+    href="{{ asset('frontend/assets/material-design-iconic-font.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/owl.carousel.min.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/style.css') }}" />
+  <link rel="stylesheet" href="{{ asset('frontend/assets/responsive.css') }}" />
   <style>
   /* Ensure the section background is white and content/text displays properly */
   .uk-section.partners-section {
@@ -56,8 +62,8 @@
         <div class="header__wrap">
             <div class="header-branding">
                 <a href="#" class="site-logo">
-                    <!-- <img src="./assets/img/cigp-logo.png" alt="CIGP" /> -->
-                    <img src="./assets/img/logos/PNG/Horizontal@4x.png" alt="CIGP" />
+                    <!-- <img src="{{ asset('frontend/assets/img/cigp-logo.png') }}" alt="CIGP" /> -->
+                    <img src="{{ asset('frontend/assets/img/logos/PNG/Horizontal@4x.png') }}" alt="CIGP" />
                 </a>
             </div>
             <!-- .site-branding -->
@@ -65,11 +71,11 @@
             <nav id="site-navigation" class="header-navigation">
                 <div>
                     <ul>
-                        <li><a href="../../index.php">Home</a></li>
-                        <li><a href="../../about.php">Who We Are</a></li>
-                        <li><a href="../../event.php">What we do</a></li>
-                        <li><a href="../../projects.php">Publications</a></li>
-                        <li><a href="../../contact.php">Contact </a></li>
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/about">Who We Are</a></li>
+                        <li><a href="/events">What we do</a></li>
+                        <li><a href="/publication">Publications</a></li>
+                        <li><a href="/contact">Contact </a></li>
                     </ul>
                 </div>
             </nav>
@@ -129,41 +135,41 @@
                   <div class="owl-carousel owl-theme">
                       <div>
                           <div class="partners-col">
-                              <img src="./assets/img/laerdal_logo.png" alt="laerdal_logo" />
+                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="grandChallenges-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/monivent-logo.png"
+                                  src="{{ asset('frontend/assets/img/monivent-logo.png') }}"
                                   alt="monivent-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/University-of-Calgary.png"
+                                  src="{{ asset('frontend/assets/img/University-of-Calgary.png') }}"
                                   alt="University-of-Calgary" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/familjen-logo.png"
+                                  src="{{ asset('frontend/assets/img/familjen-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
@@ -178,41 +184,41 @@
                   <div class="owl-carousel owl-theme">
                       <div>
                           <div class="partners-col">
-                              <img src="./assets/img/laerdal_logo.png" alt="laerdal_logo" />
+                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="grandChallenges-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/monivent-logo.png"
+                                  src="{{ asset('frontend/assets/img/monivent-logo.png') }}"
                                   alt="monivent-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/University-of-Calgary.png"
+                                  src="{{ asset('frontend/assets/img/University-of-Calgary.png') }}"
                                   alt="University-of-Calgary" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/familjen-logo.png"
+                                  src="{{ asset('frontend/assets/img/familjen-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
@@ -227,41 +233,41 @@
                   <div class="owl-carousel owl-theme">
                       <div>
                           <div class="partners-col">
-                              <img src="./assets/img/laerdal_logo.png" alt="laerdal_logo" />
+                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="grandChallenges-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/monivent-logo.png"
+                                  src="{{ asset('frontend/assets/img/monivent-logo.png') }}"
                                   alt="monivent-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/University-of-Calgary.png"
+                                  src="{{ asset('frontend/assets/img/University-of-Calgary.png') }}"
                                   alt="University-of-Calgary" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/familjen-logo.png"
+                                  src="{{ asset('frontend/assets/img/familjen-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
                       <div>
                           <div class="partners-col">
                               <img
-                                  src="./assets/img/grandChallenges-logo.png"
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
                       </div>
@@ -278,7 +284,7 @@
       <div class="uk-grid uk-grid-medium" uk-grid>
           <div class="uk-width-2-5@m">
               <div class="footer-col">
-                  <img src="./assets/img/logos/PNG/Slogan Down@4x.png" alt="footer logo" />
+                  <img src="{{ asset('frontend/assets/img/logos/PNG/Slogan Down@4x.png') }}" alt="footer logo" />
 
                   <p>
                       <i class="zmdi zmdi-pin"></i>
@@ -367,13 +373,13 @@
       </div>
   </div>
 </footer>
-  <script src="./assets/js/jquery-3.6.3.min.js"></script>
+  <script src="{{ asset('frontend/assets/js/jquery-3.6.3.min.js') }}"></script>
   <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js"></script>
-  <script src="./assets/js/jquery.flexslider.js"></script>
-  <script src="./assets/js/owl.carousel.min.js"></script>
-  <script src="./assets/js/fancybox.min.js"></script>
-  <script src="./assets/js/uikit.min.js"></script>
-  <script src="./assets/js/main.js"></script>
+  <script src="{{ asset('frontend/assets/js/jquery.flexslider.js') }}"></script>
+  <script src="{{ asset('frontend/assets/js/owl.carousel.min.js') }}"></script>
+  <script src="{{ asset('frontend/assets/js/fancybox.min.js') }}"></script>
+  <script src="{{ asset('frontend/assets/js/uikit.min.js') }}"></script>
+  <script src="{{ asset('frontend/assets/js/main.js') }}"></script>
 </body>
 
 </html>
