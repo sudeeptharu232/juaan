@@ -10,37 +10,43 @@
                 <div class="info-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Address:</span>
-                    1234 Main St, City Name, Country
+                    <br>
+                    {{ $contact['address'] ?? '' }}
                 </div>
                 <div class="info-item">
                     <i class="fas fa-envelope"></i>
                     <span>Email:</span>
-                    contact@example.com
+                    <ul>
+                   @if(!empty($contact['emails']))
+                        @foreach ($contact['emails'] as $email)
+                            <li>
+                                    {{ $email['email'] ??'' }}
+                            </li>
+                        @endforeach
+
+                   @endif
+                    </ul>
                 </div>
                 <div class="info-item">
                     <i class="fas fa-phone"></i>
                     <span>Phone:</span>
-                    +123 456 7890
+                    <ul>
+                     @if(!empty($contact['phones']))
+                        @foreach ($contact['phones'] as $email)
+                            <li>
+                                    {{ $email['number'] }}
+                            </li>
+                        @endforeach
+
+                   @endif
+                   </ul>
                 </div>
             </div>
             <div class="divider-border"></div>
             <div class="form-section">
                 <h2>Contact Us</h2>
-                <form class="contact-form">
-                    <div class="input-group">
-                        <label for="name"><i class="fas fa-user"></i> Your Name</label>
-                        <input class="input-contact" type="text" id="name" name="name" required />
-                    </div>
-                    <div class="input-group">
-                        <label for="email"><i class="fas fa-envelope"></i> Your Email</label>
-                        <input class="input-contact" type="email" id="email" name="email" required />
-                    </div>
-                    <div class="input-group">
-                        <label for="message"><i class="fas fa-comment-dots"></i> Your Message</label>
-                        <textarea id="message" name="message" rows="5" required></textarea>
-                    </div>
-                    <button type="submit">Send Message</button>
-                </form>
+                    <livewire:contact-us />
+                
             </div>
         </div>
     </div>

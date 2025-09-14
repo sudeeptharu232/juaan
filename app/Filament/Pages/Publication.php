@@ -1,0 +1,134 @@
+<?php
+
+namespace App\Filament\Pages;
+
+use Filament\Pages\Page;
+use Filament\Forms;
+use Filament\Forms\Form;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
+use Filament\Forms\Components\Section;
+use App\Models\Setting;
+use Filament\Notifications\Notification;
+use Filament\Forms\Components\FileUpload;
+use Filament\Actions;
+use Filament\Forms\Components\Select;  
+
+use Illuminate\Support\Facades\Storage;
+use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\TimePicker;
+
+use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Toggle;
+
+
+
+class Publication extends Page implements Forms\Contracts\HasForms
+{
+    use Forms\Concerns\InteractsWithForms;
+    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+
+    protected static string $view = 'filament.pages.founder';
+    protected static ?string $navigationLabel = 'Publications';
+
+    public ?array $data = [];
+
+    public function mount(): void
+    {
+        $saved = Setting::where('key', 'publications')->first();
+
+        if ($saved && $saved->value) {
+            $this->form->fill(json_decode($saved->value, true));
+        }
+    }
+
+public function form(Form $form): Form
+    {
+       return $form
+            ->schema([
+                // Banner Section
+                Section::make('Banner')
+                    ->schema([
+                        TextInput::make('banner_title')
+                            ->label('Banner Title')
+                            ->default('Workshops & Publications')
+                            ->required(),
+                        TextInput::make('banner_sub_title')
+                            ->label('Banner Sub Title')
+                            ->default('Workshops & Publications'),
+                        TextInput::make('heading')
+                            ->label('Heading')
+                            ->default('Workshops & Publications'),
+                            // ->required(),
+
+                        FileUpload::make('banner_image')
+                            ->label('Banner Image')
+                            ->image()
+                            ->directory('publications/banner')
+                            ->maxSize(2048),
+                    ]),
+
+                // Publications List
+                Section::make('Publications')
+                    ->schema([
+                        Repeater::make('publications')
+                            ->label('Publication Items')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->image()
+                                    ->directory('publications/images')
+                                    ->maxSize(2048)
+                                    ,
+
+                                TextInput::make('title')
+                                    ->label('Publication Title')
+                                    ->required(),
+
+                                Textarea::make('description')
+                                    ->label('Description')
+                                    ->rows(4)
+                                   ,
+
+                                TextInput::make('link')
+                                    ->label('Learn More Link')
+                                    ->url()
+                                    ->nullable(),
+                            ])
+                            ->columns(1)
+                            ->minItems(1),
+                    ]),
+            ])
+            ->statePath('data');
+    }
+
+
+
+    public function save(): void
+    {
+        $data = $this->form->getState();
+
+        Setting::updateOrCreate(
+            ['key' => 'publications'],
+            ['value' => json_encode($data)]
+        );
+
+        Notification::make()
+            ->title('Publications section saved successfully!')
+            ->success()
+            ->send();
+    }
+    public function getFormActions(): array
+    {
+        return [
+            Actions\Action::make('save')
+                ->label('Save')
+                ->color('primary')
+                ->submit('save')
+                ->keyBindings(['mod+s'])
+                ->extraAttributes([
+                    'wire:loading.attr' => 'disabled',
+                ]),
+        ];
+    }
+}

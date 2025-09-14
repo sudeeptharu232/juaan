@@ -39,83 +39,114 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
         }
     }
 
-   public function form(Form $form): Form
-{
-    return $form
-        ->schema([
+    public function form(Form $form): Form
+    {
+        return $form
+            ->schema([
 
-            // Hero Section
-            Section::make('Hero Section')
-                ->schema([
-                    TextInput::make('hero_title')
-                        ->label('Hero Title')
-                        ->default('About Our Chapter')
-                        ->required(),
+                // Hero Section
+                Section::make('Banner')
+                    ->schema([
+                        FileUpload::make('banner_image')
+                            ->label('Banner Image')
+                            ->image()
+                            ->directory('banners')
+                            ->required(),
 
-                    Textarea::make('hero_subtitle')
-                        ->label('Hero Subtitle')
-                        ->default("Building bridges between Nepal and the world through APU's global network"),
-                ])
-                ->columns(1),
+                        TextInput::make('banner_title')
+                            ->label('Banner Title')
+                            ->default('About CIGP')
+                            ->required(),
+                    ]),
 
-            // Story, Mission & Vision
-            Section::make('Story, Mission & Vision')
-                ->schema([
-                    RichEditor::make('story')
-                        ->label('Our Story')
-                        ->default('The APU Alumni Association Nepal Chapter was established in 2015 ...')
-                        ->columnSpanFull(),
+                // About Content
+                TextInput::make('about_heading')
+                    ->label('Heading')
+                    ->required(),
 
-                    Textarea::make('mission')
-                        ->label('Our Mission')
-                        ->default('To foster lifelong connections among APU alumni in Nepal ...'),
+                RichEditor::make('about_content')
+                    ->label('Content')
+                    ->toolbarButtons([
+                        'bold',
+                        'italic',
+                        'underline',
+                        'bulletList',
+                        'orderedList',
+                        'link',
+                        'blockquote',
+                        'h1',
+                        'h2',
+                        'h3',
+                        'h4',
+                        'p'
+                    ])
+                    ->required()
+                    ->columnSpanFull(),
 
-                    Textarea::make('vision')
-                        ->label('Our Vision')
-                        ->default('To be the premier platform connecting APU-Nepal alumni worldwide ...'),
-                ])
-                ->columns(1),
+                // Services
+                Section::make('Services')
+                    ->schema([
+                        Repeater::make('services')
+                            ->label('Service Blocks')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->label('Service Image')
+                                    ->image()
+                                    ->directory('services')
+                                    ->required(),
 
-            // Leadership Team
-            Section::make('Leadership Team')
-                ->schema([
-                    Repeater::make('leadership')
-                        ->label('Leaders')
-                        ->schema([
-                            TextInput::make('name')->required(),
-                            TextInput::make('position')->required(),
-                            TextInput::make('class'),
-                            TextInput::make('program'),
-                            FileUpload::make('image')
-                                ->image()
-                                ->directory('about/leadership')
-                                ->maxSize(2048)
-                                ->enableOpen()
-                                ->enableDownload(),
-                        ])
-                        ->columns(2),
-                ]),
+                                FileUpload::make('icon')
+                                    ->label('Service Icon')
+                                    ->disk('public')
+                                    ->directory('service_icons')
+                                    ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
+                                    ->image()
+                                    ->maxSize(1024)
+                                    ->required(),
 
-            // Global Connect
-            Section::make('Global Connect')
-                ->schema([
-                    TextInput::make('global_title')
-                        ->label('Section Title')
-                        ->default('Connect with APU Global'),
+                                TextInput::make('title')
+                                    ->label('Service Title')
+                                    ->required(),
+                                TextInput::make('link')
+                                    ->label('Link'),
 
-                    Textarea::make('global_description')
-                        ->label('Description')
-                        ->default('We are proud to be part of the larger APU Alumni Association worldwide ...'),
+                                Textarea::make('description')
+                                    ->label('Description')
+                                    ->rows(4),
 
-                    TextInput::make('global_link')
-                        ->label('Global Alumni Link')
-                        ->url()
-                        ->default('https://www.apu.ac.jp/en/'),
-                ])
-                ->columns(1),
-        ])
-        ->statePath('data');
-}
+                            ])
+                            ->columns(3),
+
+                        Section::make('About Section')
+                            ->schema([
+                                TextInput::make('about_title')
+                                    ->label('Title')
+                                    ->default('We’re Non-Profit Charity & NGO Organization')
+                                    ->required(),
+
+                                Textarea::make('about_description')
+                                    ->label('Description')
+                                    ->rows(5)
+                                    ->required(),
+
+                                FileUpload::make('about_image')
+                                    ->label('About Image')
+                                    ->image()
+                                    ->directory('about/images')
+                                    ->maxSize(2048),
+
+                                TextInput::make('about_link')
+                                    ->label('Learn More Link')
+                                    ->url()
+                                    ->default('#')
+                                    ->nullable(),
+                            ])
+
+
+                    ]),
+            ])
+            ->statePath('data');
+    }
 
 
     public function save(): void

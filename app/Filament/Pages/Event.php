@@ -45,75 +45,66 @@ class Event extends Page implements Forms\Contracts\HasForms
 
 public function form(Form $form): Form
     {
-        return $form
+       return $form
             ->schema([
-                Section::make('Hero Section')
+                // Banner Section
+                Section::make('Banner')
                     ->schema([
-                        TextInput::make('hero_title')->label('Title')->required(),
-                        Textarea::make('hero_subtitle')->label('Subtitle'),
-                    ])
-                    ->columns(1),
+                        TextInput::make('banner_title')
+                            ->label('Banner Title')
+                            ->default('Workshops & Events')
+                            ->required(),
+                        TextInput::make('heading')
+                            ->label('Heading')
+                            ->default('Workshops & Events'),
+                            // ->required(),
 
-                Section::make('Events ')
-                    ->schema([
-                        Repeater::make('event_list')
-                            ->schema([
-                                TextInput::make('title')->required(),
-                               DatePicker::make('date')
-                                    ->label('Event Date')
-                                    ->required(),
-
-                                // From Time
-                                TimePicker::make('start_time')
-                                    ->label('Start Time')
-                                    ->seconds(false),
-
-                                // To Time
-                                TimePicker::make('end_time')
-                                    ->label('End Time')
-                                    ->seconds(false),
-                                TextInput::make('venue')->required(),
-                                TextInput::make('attendees')->label('Attendees')->numeric(),
-                                Textarea::make('description'),
-                                FileUpload::make('image')
-                            ->label('Icon')
+                        FileUpload::make('banner_image')
+                            ->label('Banner Image')
                             ->image()
-                            ->directory('events')
-                            // ->required()
-                            ->maxSize(2048) // 2MB
-                            ->enableOpen()
-                            ->enableDownload()
-                            ->deleteUploadedFileUsing(function ($file) {
-                                $filePath = null;
-
-                                if (is_string($file)) {
-                                    $filePath = $file;
-                                } elseif (is_array($file)) {
-                                    $filePath = reset($file);
-                                    if (is_array($filePath)) {
-                                        $filePath = reset($filePath);
-                                    }
-                                }
-
-                                if ($filePath && Storage::disk('public')->exists($filePath)) {
-                                    Storage::disk('public')->delete($filePath);
-                                }
-                            })
-                            ->columnSpanFull(),
-                                TextInput::make('button_label')->default('Register Now'),
-                                TextInput::make('button_link')->default('#'),
-                            ])
-                            ->columns(1)
+                            ->directory('events/banner')
+                            ->maxSize(2048),
                     ]),
 
-               
-
-                Section::make('Organize Event Section')
+                // Events List
+                Section::make('Events')
                     ->schema([
-                        TextInput::make('organize_heading')->label('Heading')->default('Want to Organize an Event?'),
-                        Textarea::make('organize_text')->label('Text'),
-                        TextInput::make('organize_link')->label('Contact Link')->default('#'),
-                    ])
+                        Repeater::make('events')
+                            ->label('Event Items')
+                            ->schema([
+                                FileUpload::make('image')
+                                    ->image()
+                                    ->directory('events/images')
+                                    ->maxSize(2048)
+                                    ->required(),
+
+                                TextInput::make('title')
+                                    ->label('Event Title')
+                                    ->required(),
+
+                                Textarea::make('description')
+                                    ->label('Description')
+                                    ->rows(4)
+                                    ->required(),
+
+                                TextInput::make('link')
+                                    ->label('Learn More Link')
+                                    ->url()
+                                    ->nullable(),
+                                    // Add Date and Time
+                DatePicker::make('date')
+                    ->label('Event Date')
+                    ->required()
+                    ->native(false), // for nice UI calendar
+
+                TimePicker::make('time')
+                    ->label('Event Time')
+                    ->required()
+                    ->withoutSeconds()
+                            ])
+                            ->columns(1)
+                            ->minItems(1),
+                    ]),
             ])
             ->statePath('data');
     }

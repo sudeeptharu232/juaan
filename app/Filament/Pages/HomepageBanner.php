@@ -23,25 +23,30 @@ class HomepageBanner extends Page implements HasForms
     protected static ?string $navigationLabel = 'Homepage Banners';
 
     public array $formData = [];
-    public array $homepage_banners = [];
+    public ?array $homepage_banners = [];
 
     public function mount(): void
     {
+   $banners = Setting::where('key', 'homepage_banners')->value('value');
 
-        $banners = Setting::where('key', 'homepage_banners')->value('value');
+    $decoded = null;
 
-        if (is_string($banners)) {
-            $this->homepage_banners = json_decode($banners, true) ?: [];
-        } elseif (is_array($banners)) {
-            $this->homepage_banners = $banners;
-        } else {
-            $this->homepage_banners = [];
+    if ($banners) {
+        $decoded = json_decode($banners, true);
+
+        // If still a string, decode again (double-encoded case)
+        if (is_string($decoded)) {
+            $decoded = json_decode($decoded, true);
         }
-
-        $this->form->fill([
-            'homepage_banners' => $this->homepage_banners,
-        ]);
     }
+
+    $this->homepage_banners = $decoded ?: [];
+
+    $this->form->fill([
+        'homepage_banners' => $this->homepage_banners,
+    ]);
+    }
+
 
     public function form(Forms\Form $form): Forms\Form
     {
@@ -76,6 +81,10 @@ class HomepageBanner extends Page implements HasForms
                                     Storage::disk('public')->delete($filePath);
                                 }
                             }),
+                            Forms\Components\TextInput::make('title')
+                        ->label('Banner Title')
+                        ->placeholder('Enter banner heading...')
+                        ->required(),
                     ])
                     ->maxItems(10)
                     ->columns(1),

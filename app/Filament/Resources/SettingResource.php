@@ -44,7 +44,7 @@ class SettingResource extends Resource
             ])->columns(12);
     }
 
-    private static function getDynamicField(string $key): Forms\Components\Field
+    private static function getDynamicField(string $key): Forms\Components\Component
     {
         $label = ucfirst(str_replace('_', ' ', $key));
 
@@ -52,10 +52,7 @@ class SettingResource extends Resource
             // Image fields
             str_contains($key, 'header_logo') ||
                 str_contains($key, 'footer_logo')
-            // ||
-            // str_contains($key, 'logo') ||
-            // str_contains($key, 'image') ||
-            // str_contains($key, 'favicon')
+
             =>
             Forms\Components\FileUpload::make('value')
                 ->label($label)
@@ -68,9 +65,7 @@ class SettingResource extends Resource
 
             // Rich text fields
             str_contains($key, 'about_page_description')
-            // ||
-            // str_contains($key, 'policy') ||
-            // str_contains($key, 'terms')
+
             =>
             Forms\Components\RichEditor::make('value')
                 ->label($label)
@@ -89,10 +84,7 @@ class SettingResource extends Resource
             // Textarea fields
             str_contains($key, 'hero_description') ||
                 str_contains($key, 'footer_description') || str_contains($key, 'address')
-            // ||
-            // str_contains($key, 'subtitle') ||
-            // str_contains($key, 'meta') ||
-            // str_contains($key, 'excerpt')
+
             =>
             Forms\Components\Textarea::make('value')
                 ->label($label)
@@ -109,80 +101,160 @@ class SettingResource extends Resource
                 ->required()
                 ->columnSpanFull(),
 
-            // // Toggle fields
-            // str_contains($key, 'enable') ||
-            // str_contains($key, 'show') ||
-            // str_contains($key, 'active') ||
-            // str_contains($key, 'maintenance') ||
-            // str_contains($key, 'status') =>
-            //     Forms\Components\Toggle::make('value')
-            //         ->label($label)
-            //         ->default(false),
+            // Quick Links with a title + repeater
+            str_contains($key, 'quick_links')
+            => Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\TextInput::make('value.title')
+                        ->label('Section Title')
+                        ->required()
+                        ->default('Quick Links'),
 
-            // // Color fields
-            // str_contains($key, 'color') =>
-            //     Forms\Components\ColorPicker::make('value')
-            //         ->label($label),
+                    Forms\Components\Repeater::make('value.links')
+                        ->label('Links')
+                        ->schema([
+                            Forms\Components\TextInput::make('label')
+                                ->label('Text')
+                                ->required(),
 
-            // // Email fields
-            // str_contains($key, 'email') =>
-            //     Forms\Components\TextInput::make('value')
-            //         ->label($label)
-            //         ->email()
-            //         ->required(),
+                            Forms\Components\TextInput::make('url')
+                                ->label('Link URL')
+                            // ->required()
+                            // ->url(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Link')
+                        ->reorderable()
+                        ->columns(2),
+                ])
+                ->columnSpanFull(),
+            // Resources Links with title + repeater
+            str_contains($key, 'resources_links')
+            => Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\TextInput::make('value.title')
+                        ->label('Section Title')
+                        ->required()
+                        ->default('Resources'),
 
-            // // URL fields
-            // str_contains($key, 'url') ||
-            // str_contains($key, 'link') =>
-            //     Forms\Components\TextInput::make('value')
-            //         ->label($label)
-            //         ->url()
-            //         ->required(),
+                    Forms\Components\Repeater::make('value.links')
+                        ->label('Links')
+                        ->schema([
+                            Forms\Components\TextInput::make('label')
+                                ->label('Text')
+                                ->required(),
 
-            // // Number fields
-            // str_contains($key, 'count') ||
-            // str_contains($key, 'limit') ||
-            // str_contains($key, 'max') ||
-            // str_contains($key, 'min') ||
-            // str_contains($key, 'price') =>
-            //     Forms\Components\TextInput::make('value')
-            //         ->label($label)
-            //         ->numeric()
-            //         ->required(),
+                            Forms\Components\TextInput::make('url')
+                                ->label('Link URL'),
+                            // ->required()
+                            // ->url(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Link')
+                        ->reorderable()
+                        ->columns(2),
+                ])
+                ->columnSpanFull(),
+            str_contains($key, 'social_links')
+            => Forms\Components\Group::make()
+                ->schema([
+                    
+                    Forms\Components\Repeater::make('value')
+                        ->label('Social Links')
+                        ->schema([
+                            Forms\Components\TextInput::make('label')
+                                ->label('Social Name')
+                                ->required(),
 
-            // // Select fields for specific keys
-            // $key === 'site_language' =>
-            //     Forms\Components\Select::make('value')
-            //         ->label($label)
-            //         ->options([
-            //             'en' => 'English',
-            //             'es' => 'Spanish',
-            //             'fr' => 'French',
-            //             'de' => 'German',
-            //             'it' => 'Italian'
-            //         ])
-            //         ->required(),
+                            Forms\Components\TextInput::make('url')
+                                ->label('URL')
+                                ->required()
+                                ->url(),
 
-            // $key === 'timezone' =>
-            //     Forms\Components\Select::make('value')
-            //         ->label($label)
-            //         ->options(collect(timezone_identifiers_list())->mapWithKeys(fn($tz) => [$tz => $tz]))
-            //         ->searchable()
-            //         ->required(),
+                            Forms\Components\FileUpload::make('icon')
+                                ->label('Icon (SVG or Image)')
+                                ->disk('public')
+                                ->directory('social_icons')
+                                ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
+                                // ->required(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Social Link')
+                        ->reorderable()
+                        ->columns(3),
+                ])
+                ->columnSpanFull(),
+            str_contains($key, 'international_agencies')
+            => Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\TextInput::make('value.title')
+                ->label('Section Title')
+                ->placeholder('Enter main title (e.g. "Our International Agencies")')
+                ->required(),
+                    Forms\Components\Repeater::make('value.items')
+                        ->label('International Agencies')
+                        ->schema([
+                            Forms\Components\FileUpload::make('icon')
+                                ->label('Icon (SVG or Image)')
+                                ->disk('public')
+                                ->directory('icons')
+                                ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
+                                // ->required(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New International Agencies')
+                        ->reorderable(),
+                ])
+                ->columnSpanFull(),
+            str_contains($key, 'strategic_partners')
+            => Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\TextInput::make('value.title')
+                ->label('Section Title')
+                ->placeholder('Enter main title (e.g. "Our Strategic Partners")')
+                ->required(),
+                    Forms\Components\Repeater::make('value.items')
+                        ->label('Strategic Partners')
+                        ->schema([
+                            Forms\Components\FileUpload::make('icon')
+                                ->label('Icon (SVG or Image)')
+                                ->disk('public')
+                                ->directory('icons')
+                                ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
+                                // ->required(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Strategic Partners')
+                        ->reorderable(),
+                ])
+                ->columnSpanFull(),
+            str_contains($key, 'policy_think_tank')
+            => Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\TextInput::make('value.title')
+                ->label('Section Title')
+                ->placeholder('Enter main title (e.g. "Our Policy Think Tanks")')
+                ->required(),
+                    Forms\Components\Repeater::make('value.items')
+                        ->label('Policy Think Tank')
+                        ->schema([
+                            Forms\Components\FileUpload::make('icon')
+                                ->label('Icon (SVG or Image)')
+                                ->disk('public')
+                                ->directory('icons')
+                                ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
+                                // ->required(),
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Policy Think Tank')
+                        ->reorderable(),
+                ])
+                ->columnSpanFull(),
+                
 
-            // $key === 'currency' =>
-            //     Forms\Components\Select::make('value')
-            //         ->label($label)
-            //         ->options([
-            //             'USD' => 'US Dollar',
-            //             'EUR' => 'Euro',
-            //             'GBP' => 'British Pound',
-            //             'JPY' => 'Japanese Yen',
-            //             'CAD' => 'Canadian Dollar'
-            //         ])
-            //         ->required(),
 
-            // Default to text input
+
+
             default =>
             Forms\Components\TextInput::make('value')
                 ->label($label)

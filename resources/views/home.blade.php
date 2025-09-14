@@ -22,6 +22,11 @@
   <link rel="stylesheet" href="{{ asset('frontend/assets/owl.carousel.min.css') }}" />
   <link rel="stylesheet" href="{{ asset('frontend/assets/style.css') }}" />
   <link rel="stylesheet" href="{{ asset('frontend/assets/responsive.css') }}" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/material-design-iconic-font@2.2.0/dist/css/material-design-iconic-font.min.css">
+
+  <!-- Font Awesome 6 Free CDN -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SzlrxWUlpfuzQ+pcUCosxcglQRNAq/DZjVsC0lE40xsADsfeQoEypE+enwc9P2z3S8q+4eDgvZ0Xu5c2Q5x5xg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
   <style>
   /* Ensure the section background is white and content/text displays properly */
   .uk-section.partners-section {
@@ -63,7 +68,14 @@
             <div class="header-branding">
                 <a href="#" class="site-logo">
                     <!-- <img src="{{ asset('frontend/assets/img/cigp-logo.png') }}" alt="CIGP" /> -->
-                    <img src="{{ asset('frontend/assets/img/logos/PNG/Horizontal@4x.png') }}" alt="CIGP" />
+                    {{-- <img src="{{ asset('frontend/assets/img/logos/PNG/Horizontal@4x.png') }}" alt="CIGP" /> --}}
+        {{-- <img src="{{ ('/storage/'.$settings['header_logo']) }}" alt="CIGP" srcset=""> --}}
+  @if(!empty($settings['header_logo']))
+          
+        <img src="{{ ('/storage/'.$settings['header_logo']) }}" alt="cigp"  srcset="">
+        @else
+        CIGP
+        @endif  
                 </a>
             </div>
             <!-- .site-branding -->
@@ -129,16 +141,22 @@
       <div class="uk-grid uk-grid-medium" data-uk-grid>
           <div class="uk-width-1-3@m">
               <div class="main-title-wrap partner-wrap-title">
-                  <h2 class="partner-title">International Agencies</h2>
+                  <h2 class="partner-title">{{ $settings['international_agencies']['title'] ?? 'International Agencies' }}</h2>
               </div>
               <div class="partners__slider">
                   <div class="owl-carousel owl-theme">
-                      <div>
-                          <div class="partners-col">
-                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
-                          </div>
-                      </div>
-                      <div>
+                    @if(!empty($settings['international_agencies']['items']))
+                    @foreach ($settings['international_agencies']['items'] as $icon)
+                        
+                    <div>
+                        <div class="partners-col">
+                            <img src="{{ asset('/storage/'.$icon['icon']) }}" alt="laerdal_logo" />
+                        </div>
+                    </div>
+                    @endforeach
+                        
+                    @endif
+                      {{-- <div>
                           <div class="partners-col">
                               <img
                                   src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
@@ -172,22 +190,82 @@
                                   src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
+                      </div> --}}
+                  </div>
+              </div>
+          </div>
+        
+          <div class="uk-width-1-3@m">
+              <div class="main-title-wrap partner-wrap-title">
+                  <h2 class="partner-title">{{ $settings['policy_think_tank']['title'] ?? 'Policy Tank' }} </h2>
+              </div>
+              <div class="partners__slider">
+                  <div class="owl-carousel owl-theme">
+                     @if(!empty($settings['policy_think_tank']['items']))
+                    @foreach ($settings['policy_think_tank']['items'] as $icon)
+                    
+                    <div>
+                        <div class="partners-col">
+                            <img src="{{ asset('storage/'.$icon['icon']) }}" alt="laerdal_logo" />
+                        </div>
+                    </div>
+                    @endforeach
+                    @endif
+                      {{-- <div>
+                          <div class="partners-col">
+                              <img
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
+                                  alt="grandChallenges-logo" />
+                          </div>
                       </div>
+                      <div>
+                          <div class="partners-col">
+                              <img
+                                  src="{{ asset('frontend/assets/img/monivent-logo.png') }}"
+                                  alt="monivent-logo" />
+                          </div>
+                      </div>
+                      <div>
+                          <div class="partners-col">
+                              <img
+                                  src="{{ asset('frontend/assets/img/University-of-Calgary.png') }}"
+                                  alt="University-of-Calgary" />
+                          </div>
+                      </div>
+                      <div>
+                          <div class="partners-col">
+                              <img
+                                  src="{{ asset('frontend/assets/img/familjen-logo.png') }}"
+                                  alt="familjen-logo" />
+                          </div>
+                      </div>
+                      <div>
+                          <div class="partners-col">
+                              <img
+                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
+                                  alt="familjen-logo" />
+                          </div>
+                      </div> --}}
                   </div>
               </div>
           </div>
           <div class="uk-width-1-3@m">
               <div class="main-title-wrap partner-wrap-title">
-                  <h2 class="partner-title">Policy Think Tank </h2>
+                  <h2 class="partner-title">{{$settings['strategic_partners']['title'] ?? 'Strategic Partners'}}</h2>
               </div>
               <div class="partners__slider">
                   <div class="owl-carousel owl-theme">
-                      <div>
-                          <div class="partners-col">
-                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
-                          </div>
-                      </div>
-                      <div>
+                       @if(!empty($settings['strategic_partners']['items']))
+                    @foreach ($settings['strategic_partners']['items'] as $icon)
+                    <div>
+                        <div class="partners-col">
+                            <img src="{{ asset('/storage/'.$icon['icon']) }}" alt="laerdal_logo" />
+                        </div>
+                    </div>
+                    
+                    @endforeach
+                    @endif
+                      {{-- <div>
                           <div class="partners-col">
                               <img
                                   src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
@@ -221,56 +299,7 @@
                                   src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
                                   alt="familjen-logo" />
                           </div>
-                      </div>
-                  </div>
-              </div>
-          </div>
-          <div class="uk-width-1-3@m">
-              <div class="main-title-wrap partner-wrap-title">
-                  <h2 class="partner-title">Strategic Partners</h2>
-              </div>
-              <div class="partners__slider">
-                  <div class="owl-carousel owl-theme">
-                      <div>
-                          <div class="partners-col">
-                              <img src="{{ asset('frontend/assets/img/laerdal_logo.png') }}" alt="laerdal_logo" />
-                          </div>
-                      </div>
-                      <div>
-                          <div class="partners-col">
-                              <img
-                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
-                                  alt="grandChallenges-logo" />
-                          </div>
-                      </div>
-                      <div>
-                          <div class="partners-col">
-                              <img
-                                  src="{{ asset('frontend/assets/img/monivent-logo.png') }}"
-                                  alt="monivent-logo" />
-                          </div>
-                      </div>
-                      <div>
-                          <div class="partners-col">
-                              <img
-                                  src="{{ asset('frontend/assets/img/University-of-Calgary.png') }}"
-                                  alt="University-of-Calgary" />
-                          </div>
-                      </div>
-                      <div>
-                          <div class="partners-col">
-                              <img
-                                  src="{{ asset('frontend/assets/img/familjen-logo.png') }}"
-                                  alt="familjen-logo" />
-                          </div>
-                      </div>
-                      <div>
-                          <div class="partners-col">
-                              <img
-                                  src="{{ asset('frontend/assets/img/grandChallenges-logo.png') }}"
-                                  alt="familjen-logo" />
-                          </div>
-                      </div>
+                      </div> --}}
                   </div>
               </div>
           </div>
@@ -284,21 +313,26 @@
       <div class="uk-grid uk-grid-medium" uk-grid>
           <div class="uk-width-2-5@m">
               <div class="footer-col">
-                  <img src="{{ asset('frontend/assets/img/logos/PNG/Slogan Down@4x.png') }}" alt="footer logo" />
-
+                  {{-- <img src="{{ asset('frontend/assets/img/logos/PNG/Slogan Down@4x.png') }}" alt="footer logo" /> --}}
+@if(!empty($settings['footer_logo']))
+          
+        <img src="{{ ('/storage/'.$settings['footer_logo']) }}" alt="cigp"  srcset="">
+        @else
+        CIGP
+        @endif  
                   <p>
                       <i class="zmdi zmdi-pin"></i>
-                      Baluwatar, Kathmandu
+                      {{ $settings['address'] }}
                   </p>
                   <p>
                       <i class="zmdi zmdi-phone"></i>
                       <strong>Tel: </strong>
-                      <a href="callto:+01-4529130">01-4529130</a>
+                      <a href="callto:+01-4529130">{{ $settings['contact_number'] }}</a>
                   </p>
                   <p>
                       <i class="zmdi zmdi-email"></i>
                       <strong> Email: </strong>
-                      cigp2077@gmail.com
+                      {{ $settings['contact_email'] }}
                   </p>
               </div>
           </div>
@@ -308,9 +342,16 @@
                   class="uk-grid uk-grid-large uk-child-width-1-3@m uk-child-width-1-3@s"
                   uk-grid>
                   <div class="footer-col uk-text-left">
-                      <h4 class="footer-heading">Quick Links</h4>
+                      <h4 class="footer-heading">{{ $settings['quick_links']['title'] ?? '' }}</h4>
                       <ul>
-                          <li>
+                        @if(!empty($settings['quick_links']['links']))
+                            @foreach ($settings['quick_links']['links'] as $link)
+                                <li>
+                              <a href="{{ $link['url'] }}"> {{ $link['label'] }} </a>
+                          </li>
+                            @endforeach
+                        @endif
+                          {{-- <li>
                               <a href="#"> Home </a>
                           </li>
                           <li>
@@ -321,13 +362,20 @@
                           </li>
                           <li>
                               <a href="#"> Contact </a>
-                          </li>
+                          </li> --}}
                       </ul>
                   </div>
                   <div class="footer-col uk-text-left">
-                      <h4 class="footer-heading">Resources</h4>
+                      <h4 class="footer-heading">{{ $settings['resources_links']['title'] ?? '' }}</h4>
                       <ul>
-                          <li>
+                         @if(!empty($settings['resources_links']['links']))
+                            @foreach ($settings['resources_links']['links'] as $link)
+                                <li>
+                              <a href="{{ $link['url'] }}"> {{ $link['label'] }} </a>
+                          </li>
+                            @endforeach
+                        @endif
+                          {{-- <li>
                               <a href="#"> Career </a>
                           </li>
                           <li>
@@ -338,13 +386,26 @@
                           </li>
                           <li>
                               <a href="#"> Gallery </a>
-                          </li>
+                          </li> --}}
                       </ul>
                   </div>
                   <div class="footer-col uk-text-left">
-                      <h4 class="footer-heading">Connect With Us</h4>
+                      <h4 class="footer-heading">{{ $settings['social_links']['title'] ?? 'Connect With Us' }}</h4>
                       <div class="footer-social">
-                          <li>
+                        <ul>
+                            <li>
+                            @foreach ($settings['social_links'] ?? [] as $social)
+            <a href="{{ $social['url'] ?? '#' }}" aria-label="{{ $social['label'] ?? '' }}">
+              @if(!empty($social['icon']) )
+                <img src="{{ asset('/storage/' . ($social['icon'] ?? '')) }}" alt="{{ $social['label'] ?? '' }}" width="24"
+                height="24">
+              @else
+            {{ $social['label'] }}
+              @endif
+            </a>
+            @endforeach
+                            </li>
+                          {{-- <li>
                               <a href="#" class="zmdi zmdi-facebook"></a>
                           </li>
 
@@ -353,7 +414,8 @@
                           </li>
                           <li>
                               <a href="#" class="zmdi zmdi-instagram"></a>
-                          </li>
+                          </li> --}}
+                        </ul>
                       </div>
                   </div>
               </div>
