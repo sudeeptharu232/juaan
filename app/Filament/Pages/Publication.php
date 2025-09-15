@@ -92,7 +92,7 @@ class Publication extends Page implements Forms\Contracts\HasForms
                                     ->label('Learn More Link')
                                     ->url()
                                     ->nullable(),
-                                Select::make('project_type')
+                                Select::make('slug')
                                     ->label('Project Type')
                                     ->options([
                                         'current' => 'Current Project',
