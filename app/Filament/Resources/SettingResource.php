@@ -158,7 +158,7 @@ class SettingResource extends Resource
             str_contains($key, 'social_links')
             => Forms\Components\Group::make()
                 ->schema([
-                    
+
                     Forms\Components\Repeater::make('value')
                         ->label('Social Links')
                         ->schema([
@@ -176,7 +176,7 @@ class SettingResource extends Resource
                                 ->disk('public')
                                 ->directory('social_icons')
                                 ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
-                                // ->required(),
+                            // ->required(),
                         ])
                         ->default([])
                         ->addActionLabel('Add New Social Link')
@@ -188,9 +188,9 @@ class SettingResource extends Resource
             => Forms\Components\Group::make()
                 ->schema([
                     Forms\Components\TextInput::make('value.title')
-                ->label('Section Title')
-                ->placeholder('Enter main title (e.g. "Our International Agencies")')
-                ->required(),
+                        ->label('Section Title')
+                        ->placeholder('Enter main title (e.g. "Our International Agencies")')
+                        ->required(),
                     Forms\Components\Repeater::make('value.items')
                         ->label('International Agencies')
                         ->schema([
@@ -199,7 +199,7 @@ class SettingResource extends Resource
                                 ->disk('public')
                                 ->directory('icons')
                                 ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
-                                // ->required(),
+                            // ->required(),
                         ])
                         ->default([])
                         ->addActionLabel('Add New International Agencies')
@@ -210,9 +210,9 @@ class SettingResource extends Resource
             => Forms\Components\Group::make()
                 ->schema([
                     Forms\Components\TextInput::make('value.title')
-                ->label('Section Title')
-                ->placeholder('Enter main title (e.g. "Our Strategic Partners")')
-                ->required(),
+                        ->label('Section Title')
+                        ->placeholder('Enter main title (e.g. "Our Strategic Partners")')
+                        ->required(),
                     Forms\Components\Repeater::make('value.items')
                         ->label('Strategic Partners')
                         ->schema([
@@ -221,7 +221,7 @@ class SettingResource extends Resource
                                 ->disk('public')
                                 ->directory('icons')
                                 ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
-                                // ->required(),
+                            // ->required(),
                         ])
                         ->default([])
                         ->addActionLabel('Add New Strategic Partners')
@@ -232,9 +232,9 @@ class SettingResource extends Resource
             => Forms\Components\Group::make()
                 ->schema([
                     Forms\Components\TextInput::make('value.title')
-                ->label('Section Title')
-                ->placeholder('Enter main title (e.g. "Our Policy Think Tanks")')
-                ->required(),
+                        ->label('Section Title')
+                        ->placeholder('Enter main title (e.g. "Our Policy Think Tanks")')
+                        ->required(),
                     Forms\Components\Repeater::make('value.items')
                         ->label('Policy Think Tank')
                         ->schema([
@@ -243,14 +243,35 @@ class SettingResource extends Resource
                                 ->disk('public')
                                 ->directory('icons')
                                 ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
-                                // ->required(),
+                            // ->required(),
                         ])
                         ->default([])
                         ->addActionLabel('Add New Policy Think Tank')
                         ->reorderable(),
                 ])
                 ->columnSpanFull(),
-                
+
+            str_contains($key, 'project_category')
+            => Forms\Components\Group::make()
+                ->schema([
+
+                    // Repeater for projects under this category
+                    Forms\Components\Repeater::make('value.items')
+                        ->label('Project / Research Items')
+                        ->schema([
+                            Forms\Components\TextInput::make('title')
+                                ->label('Project / Research Title')
+                                ->required(),
+
+
+                        ])
+                        ->default([])
+                        ->addActionLabel('Add New Project / Research')
+                        ->reorderable(),
+                ])
+                ->columnSpanFull(),
+
+
 
 
 

@@ -150,33 +150,33 @@ class SettingsTableSeeder extends Seeder
             [
                 'key' => 'policy_think_tank',
                 'value' => json_encode([
-                   'title' => 'policy_think_tank',
-                   'items' => [
-            ['icon' => 'icons/policy1.svg'],
-            ['icon' => 'icons/policy2.png'],
-        ],
+                    'title' => 'policy_think_tank',
+                    'items' => [
+                        ['icon' => 'icons/policy1.svg'],
+                        ['icon' => 'icons/policy2.png'],
+                    ],
                 ]),
 
             ],
             [
                 'key' => 'strategic_partners',
                 'value' => json_encode([
-                   'title' => 'strategic_partners',
-                   'items' => [
-            ['icon' => 'icons/policy1.svg'],
-            ['icon' => 'icons/policy2.png'],
-        ],
+                    'title' => 'strategic_partners',
+                    'items' => [
+                        ['icon' => 'icons/policy1.svg'],
+                        ['icon' => 'icons/policy2.png'],
+                    ],
                 ]),
 
             ],
             [
                 'key' => 'international_agencies',
                 'value' => json_encode([
-                   'title' => 'international_agencies',
-                   'items' => [
-            ['icon' => 'icons/policy1.svg'],
-            ['icon' => 'icons/policy2.png'],
-        ],
+                    'title' => 'international_agencies',
+                    'items' => [
+                        ['icon' => 'icons/policy1.svg'],
+                        ['icon' => 'icons/policy2.png'],
+                    ],
                 ]),
 
             ],
@@ -209,6 +209,19 @@ class SettingsTableSeeder extends Seeder
                         'label' => 'Twitter',
                         'url' => 'https://twitter.com/apunepal',
                         'icon' => 'social_icons/twitter.svg'
+                    ],
+                ]),
+            ],
+            [
+                'key' => 'project_category',
+                'value' => json_encode([
+                    'title' => 'Projects and Research',
+                    'items' => [
+                        ['title' => 'Governance'],
+                        ['title' => 'Public Finance and Financial Management'],
+                        ['title' => 'Human Resource Development'],
+                        ['title' => 'Social Sector'],
+                        ['title' => 'Others'],
                     ],
                 ]),
             ],

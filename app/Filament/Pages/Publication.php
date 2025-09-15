@@ -13,7 +13,7 @@ use App\Models\Setting;
 use Filament\Notifications\Notification;
 use Filament\Forms\Components\FileUpload;
 use Filament\Actions;
-use Filament\Forms\Components\Select;  
+use Filament\Forms\Components\Select;
 
 use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\DatePicker;
@@ -43,9 +43,9 @@ class Publication extends Page implements Forms\Contracts\HasForms
         }
     }
 
-public function form(Form $form): Form
+    public function form(Form $form): Form
     {
-       return $form
+        return $form
             ->schema([
                 // Banner Section
                 Section::make('Banner')
@@ -60,7 +60,7 @@ public function form(Form $form): Form
                         TextInput::make('heading')
                             ->label('Heading')
                             ->default('Workshops & Publications'),
-                            // ->required(),
+                        // ->required(),
 
                         FileUpload::make('banner_image')
                             ->label('Banner Image')
@@ -78,8 +78,7 @@ public function form(Form $form): Form
                                 FileUpload::make('image')
                                     ->image()
                                     ->directory('publications/images')
-                                    ->maxSize(2048)
-                                    ,
+                                    ->maxSize(2048),
 
                                 TextInput::make('title')
                                     ->label('Publication Title')
@@ -87,13 +86,40 @@ public function form(Form $form): Form
 
                                 Textarea::make('description')
                                     ->label('Description')
-                                    ->rows(4)
-                                   ,
+                                    ->rows(4),
 
                                 TextInput::make('link')
                                     ->label('Learn More Link')
                                     ->url()
                                     ->nullable(),
+                                Select::make('project_type')
+                                    ->label('Project Type')
+                                    ->options([
+                                        'current' => 'Current Project',
+                                        'past'    => 'Past Project',
+                                    ])
+                                    ->default('current')
+                                    ->required(),
+
+                                Select::make('project_category')
+                                    ->label('Project Category')
+                                    ->options(function () {
+                                        $projectCategory = \App\Models\Setting::where('key', 'project_category')->value('value');
+
+                                        if (!$projectCategory) {
+                                            return [];
+                                        }
+
+                                        $projectCategory = json_decode($projectCategory, true);
+
+                                        // Map titles as key => value
+                                        return collect($projectCategory['items'] ?? [])->mapWithKeys(function ($item) {
+                                            return [$item['title'] => $item['title']];
+                                        })->toArray();
+                                    })
+                                    ->required()
+                                    ->placeholder('Select Project Category'),
+
                             ])
                             ->columns(1)
                             ->minItems(1),

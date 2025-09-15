@@ -7,7 +7,7 @@
             <!-- <li class="slides__item"> -->
                 {{-- <img src="./assets/img/mount_website.jpg" alt="mount_website" /> --}}
              <img 
-              src="{{ asset('storage/'.$about['banner_image']) }}" 
+              src="{{ asset('storage/'.($about['banner_image'] ?? 'fallback.png')) }}" 
                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
 
               alt="cigp"

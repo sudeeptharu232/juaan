@@ -13,6 +13,7 @@ class Setting extends Model
         if (in_array($this->key, [
             'quick_links',
             'policy_think_tank',
+            'project_category',
             'strategic_partners',
             'international_agencies',
             'resources_links',

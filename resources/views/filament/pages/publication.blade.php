@@ -5,7 +5,7 @@
         <section class="banner">
             <li class="slides__item">
                  <img 
-              src="{{ asset('storage/'.$publications['banner_image']) }}" 
+              src="{{ asset('storage/'.($publications['banner_image'] ?? 'fallback.png')) }}" 
                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
 
               alt="cigp"
@@ -36,7 +36,7 @@
                           <div class="uk-width-1-3@m">
                               <div class="project-card">
                                   <a href="{{$publication['link'] ?? ''}}">
-                                      <span class="slug">Past Project</span>
+                                      <span class="slug">{{ $publication['slug'] }}</span>
                                        <img 
               src="{{ asset('storage/'.$publication['image']) }}" 
                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"

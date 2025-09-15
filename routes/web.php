@@ -29,7 +29,11 @@ Route::get('/', function () {
         Setting::where('key', 'events')->value('value'),
         true
     );
-    // dd($events);
+    $projectCategory = json_decode(
+        Setting::where('key', 'project_category')->value('value'),
+        true
+    );
+    // dd($projectCategory);
     $today = Carbon::today();
 
     $upcoming = collect($events['events'] ?? [])
@@ -44,12 +48,11 @@ Route::get('/', function () {
     // dd($upcoming,$past);
     $homepage_banners = json_decode($raw, true);
     // dd($news);
-    // If still string → decode again
     if (is_string($homepage_banners)) {
         $homepage_banners = json_decode($homepage_banners, true);
     }
     // dd($homepage_banners);
-    return view('filament/pages/page', compact('home', 'homepage_banners', 'news', 'past', 'upcoming', 'about'));
+    return view('filament/pages/page', compact('home', 'homepage_banners', 'news', 'past', 'upcoming', 'about','publications','projectCategory'));
 });
 Route::get('/events', function () {
     $events = json_decode(

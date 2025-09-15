@@ -4,7 +4,7 @@
         <section class="banner">
             <li class="slides__item">
                 <img 
-              src="{{ asset('storage/'.$events['banner_image']) }}" 
+              src="{{ asset('storage/'.($events['banner_image']??'fallback.png')) }}" 
                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
 
               alt="cigp"

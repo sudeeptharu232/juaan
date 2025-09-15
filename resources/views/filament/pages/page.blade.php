@@ -43,7 +43,7 @@
           <div class="about-title-container"
             style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; margin-top: 30px;">
             <h1 class="about-title">
-             {{ $about['about_title'] ?? '' }}
+              {{ $about['about_title'] ?? '' }}
             </h1>
             <p>
               {{$about['about_description'] ?? ''}}
@@ -53,9 +53,9 @@
         </div>
         <div class="uk-width-1-2@m">
           <div class="about-img uk-position-relative">
-             <img src="{{ asset('storage/'.$about['about_image']) }}"
-                  onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                  class="leader-image" />
+            <img src="{{ asset('storage/'.($about['about_image'] ?? 'fallback.png')) }}"
+              onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
+              class="leader-image" />
           </div>
         </div>
       </div>
@@ -70,31 +70,31 @@
         <h2 class="main-title">Thematic Areas of Professionals Services</h2>
       </div>
 
-  
-<div class="uk-grid uk-grid-medium uk-flex-center" data-uk-grid
-  data-uk-height-match="target: div > .services__wrapper">
-  @if(!empty($about['services']))
-@foreach ($about['services'] as $service)
-  <div class="uk-width-1-3@m">
-    <div class="services__wrapper">
-      <a href="{{ $service['link'] ?? ''}}">
 
-        <div class="service__img">
-          <img src="{{ asset('storage/'.$service['image']) }}"
+      <div class="uk-grid uk-grid-medium uk-flex-center" data-uk-grid
+        data-uk-height-match="target: div > .services__wrapper">
+        @if(!empty($about['services']))
+        @foreach ($about['services'] as $service)
+        <div class="uk-width-1-3@m">
+          <div class="services__wrapper">
+            <a href="{{ $service['link'] ?? ''}}">
+
+              <div class="service__img">
+                <img src="{{ asset('storage/'.$service['image']) }}"
                   onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
                   class="leader-image" />
+              </div>
+              <div class="services__content">
+                <h3>{{ $service['title'] ?? ''}}</h3>
+                <p>
+                  {{$service['description'] ?? ''}}
+                </p>
+                <span class="anchor-text">Learn more</span>
+              </div>
+            </a>
+          </div>
         </div>
-        <div class="services__content">
-          <h3>{{ $service['title'] ?? ''}}</h3>
-          <p>
-            {{$service['description'] ?? ''}}
-          </p>
-          <span class="anchor-text">Learn more</span>
-        </div>
-      </a>
-    </div>
-  </div>
-@endforeach
+        @endforeach
         @endif
         {{-- <div class="uk-width-1-3@m">
           <div class="services__wrapper">
@@ -183,368 +183,58 @@
     <div class="uk-container">
       <div class="main-title-wrap uk-text-center">
         <h2 class="main-title">Projects and Research</h2>
-
         <ul class="project__tabs" uk-switcher="connect: .project__container">
-          <li><a href="#">Governance</a></li>
-          <li><a href="#">Public Finance and Financial Management</a></li>
-          <li><a href="#">Human Resource Development</a></li>
-          <li><a href="#">Social Sector</a></li>
-          <li><a href="#">Others</a></li>
+
+        @if(!empty($projectCategory['items']))
+        @foreach ($projectCategory['items'] as $category)
+          
+        <li><a href="#">{{ $category['title'] }}</a></li>
+        @endforeach
+          
+        @endif
+        
         </ul>
       </div>
-      <div class="uk-switcher project__container">
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            @if(!empty($publications['publications']))
-            @foreach ($publlications['publications'] as $publications)
-              
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="{{ asset('storage/'.$publications['image']) }}"
-                  onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                  class="leader-image" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      {{ $publications['title']?? '' }}
-                    </a>
-                  </h3>
-                  <p>
-                   {{$publications['description'] ?? ''}}
-                  </p>
-                  <a href="{{ $publications['link']?? '' }}" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            @endforeach
-              
+     
+     <div class="uk-switcher project__container">
+            @if(!empty($projectCategory['items']))
+                @foreach ($projectCategory['items'] as $category)
+                    <div>
+                        <div class="uk-grid uk-grid-medium" data-uk-grid>
+                            @php
+                                // Filter publications for this category
+                                $categoryPublications = collect($publications['publications'] ?? [])
+                                    ->filter(fn($pub) => ($pub['project_category'] ?? '') === $category['title']);
+                            @endphp
+
+                            @foreach($categoryPublications as $pub)
+                                <div class="uk-width-1-3@m">
+                                    <div class="project-card">
+                                        <a href="#">
+                                            <span class="slug">{{ ucfirst($pub['slug'] ?? '') }}</span>
+                                            <img src="{{ asset('storage/'.$pub['image']) }}"
+                                                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" 
+                                                 alt="{{ $pub['title'] ?? '' }}" 
+                                                 class="leader-image" />
+                                        </a>
+                                        <div class="project-description">
+                                            <h3 class="project-title">
+                                                <a href="#">{{ $pub['title'] ?? '' }}</a>
+                                            </h3>
+                                            <p>{{ $pub['description'] ?? '' }}</p>
+                                            @if(!empty($pub['link']))
+                                                <a href="{{ $pub['link'] }}" class="anchor-text">Learn More</a>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+
+                        </div>
+                    </div>
+                @endforeach
             @endif
-            {{-- <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Current Project</span>
-                  <img src="./assets/img/Rounak simulation2.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational...
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div> --}}
-            {{-- <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_16.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Scaling up Helping Babies Breathe...
-                    </a>
-                  </h3>
-                  <p>
-                    Uppsala University and Golden Community is supporting
-                    Ministry of Health and Population Government of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div> --}}
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="#" class="btn btn-primary"> View All </a>
-          </div>
         </div>
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_19.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Current Project</span>
-                  <img src="./assets/img/campaign_12.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_16.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Scaling up Helping Babies Breathe Quality Improvement
-                    </a>
-                  </h3>
-                  <p>
-                    Uppsala University and Golden Community is supporting
-                    Ministry of Health and Population Government of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="#" class="btn btn-primary"> View All </a>
-          </div>
-        </div>
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_19.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Current Project</span>
-                  <img src="./assets/img/campaign_12.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_16.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Scaling up Helping Babies Breathe Quality Improvement
-                    </a>
-                  </h3>
-                  <p>
-                    Uppsala University and Golden Community is supporting
-                    Ministry of Health and Population Government of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="#" class="btn btn-primary"> View All </a>
-          </div>
-        </div>
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_19.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Current Project</span>
-                  <img src="./assets/img/campaign_12.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_16.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Scaling up Helping Babies Breathe Quality Improvement
-                    </a>
-                  </h3>
-                  <p>
-                    Uppsala University and Golden Community is supporting
-                    Ministry of Health and Population Government of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="#" class="btn btn-primary"> View All </a>
-          </div>
-        </div>
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_19.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Current Project</span>
-                  <img src="./assets/img/campaign_12.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Simulated Based Education- Operational Research
-                    </a>
-                  </h3>
-                  <p>
-                    Effectiveness of Simulation Based Education on midwifery
-                    skills among pre-service and in – service trainees from
-                    selected institutes of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="#">
-                  <span class="slug">Past Project</span>
-                  <img src="./assets/img/campaign_16.jpg" alt="campaign_19" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="#">
-                      Scaling up Helping Babies Breathe Quality Improvement
-                    </a>
-                  </h3>
-                  <p>
-                    Uppsala University and Golden Community is supporting
-                    Ministry of Health and Population Government of Nepal
-                  </p>
-                  <a href="#" class="anchor-text"> Learn More </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="#" class="btn btn-primary"> View All </a>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
   <!-- Project Block -->
