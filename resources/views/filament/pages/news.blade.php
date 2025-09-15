@@ -4,12 +4,12 @@
 <main id="primary" class="site-main">
   <section class="banner">
     <li class="slides__item">
-      <img src="{{ asset('storage/'.($news['banner_image'] ?? 'fallback.png')) }}"
+      <img src="{{ asset('storage/'.($newsData['banner_image'] ?? 'fallback.png')) }}"
         onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp" class="leader-image" />
       <div class="slides__item--content">
         <div class="uk-container">
 
-          <h1 class="slides-title">{{ $news['banner_title'] ?? '' }}</h1>
+          <h1 class="slides-title">{{ $newsData['banner_title'] ?? '' }}</h1>
         </div>
       </div>
     </li>

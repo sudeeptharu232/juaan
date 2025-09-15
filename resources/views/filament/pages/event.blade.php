@@ -3,13 +3,13 @@
 <main id="primary" class="site-main">
     <section class="banner">
         <li class="slides__item">
-            <img src="{{ asset('storage/'.($events['banner_image']??'fallback.png')) }}"
+            <img src="{{ asset('storage/'.($eventsData['banner_image']??'fallback.png')) }}"
                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
                 class="leader-image" />
             <div class="slides__item--content">
                 <div class="uk-container">
 
-                    <h1 class="slides-title">{{ $events['banner_title'] ?? ''}}</h1>
+                    <h1 class="slides-title">{{ $eventsData['banner_title'] ?? ''}}</h1>
                 </div>
             </div>
         </li>
