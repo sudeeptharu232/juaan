@@ -13,7 +13,7 @@ use App\Models\Setting;
 use Filament\Notifications\Notification;
 use Filament\Forms\Components\FileUpload;
 use Filament\Actions;
-use Filament\Forms\Components\Select;  
+use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\DatePicker;
 
@@ -41,14 +41,19 @@ class News extends Page implements Forms\Contracts\HasForms
         }
     }
 
-public function form(Form $form): Form
+    public function form(Form $form): Form
     {
         return $form
             ->schema([
                 Section::make('Hero Section')
                     ->schema([
-                        TextInput::make('hero_title')->label('Title')->required(),
-                        Textarea::make('hero_subtitle')->label('Subtitle'),
+                        TextInput::make('banner_title')->label('Title')->required(),
+                        Textarea::make('banner_subtitle')->label('Subtitle'),
+                        FileUpload::make('banner_image')
+                            ->label('Banner Image')
+                            ->image()
+                            ->directory('news/banner')
+                            ->maxSize(2048),
                     ])
                     ->columns(1),
 
@@ -59,42 +64,42 @@ public function form(Form $form): Form
                                 TextInput::make('category')->required(),
                                 TextInput::make('title')->required(),
                                 Textarea::make('excerpt')->required(),
-                                DatePicker::make('date')  
-                    ->required()
-                    ->displayFormat('F d, Y'),
+                                DatePicker::make('date')
+                                    ->required()
+                                    ->displayFormat('F d, Y'),
                                 Select::make('color')
-                                ->options([
-                                    'red' => 'Red',
-                                    'blue' => 'Blue',
-                                    'yellow' => 'Yellow',
-                                    'green' => 'Green',
-                                ]),
+                                    ->options([
+                                        'red' => 'Red',
+                                        'blue' => 'Blue',
+                                        'yellow' => 'Yellow',
+                                        'green' => 'Green',
+                                    ]),
                                 TextInput::make('read_more_link')->label('Read More Link')->default('#'),
-                                 FileUpload::make('image')
-                            ->label('Image')
-                            ->image()
-                            ->directory('news')
-                            // ->required()
-                            ->maxSize(2048) // 2MB
-                            ->enableOpen()
-                            ->enableDownload()
-                            ->deleteUploadedFileUsing(function ($file) {
-                                $filePath = null;
+                                FileUpload::make('image')
+                                    ->label('Image')
+                                    ->image()
+                                    ->directory('news')
+                                    // ->required()
+                                    ->maxSize(2048) // 2MB
+                                    ->enableOpen()
+                                    ->enableDownload()
+                                    ->deleteUploadedFileUsing(function ($file) {
+                                        $filePath = null;
 
-                                if (is_string($file)) {
-                                    $filePath = $file;
-                                } elseif (is_array($file)) {
-                                    $filePath = reset($file);
-                                    if (is_array($filePath)) {
-                                        $filePath = reset($filePath);
-                                    }
-                                }
+                                        if (is_string($file)) {
+                                            $filePath = $file;
+                                        } elseif (is_array($file)) {
+                                            $filePath = reset($file);
+                                            if (is_array($filePath)) {
+                                                $filePath = reset($filePath);
+                                            }
+                                        }
 
-                                if ($filePath && Storage::disk('public')->exists($filePath)) {
-                                    Storage::disk('public')->delete($filePath);
-                                }
-                            })
-                            ->columnSpanFull(),
+                                        if ($filePath && Storage::disk('public')->exists($filePath)) {
+                                            Storage::disk('public')->delete($filePath);
+                                        }
+                                    })
+                                    ->columnSpanFull(),
                             ])
                             ->columns(1)
                     ]),

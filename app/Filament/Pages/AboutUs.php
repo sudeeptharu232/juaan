@@ -78,9 +78,7 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
                         'h2',
                         'h3',
                         'h4',
-                        'p'
-                    ])
-                    ->required()
+                    ])->default('')
                     ->columnSpanFull(),
 
                 // Services
@@ -92,8 +90,7 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
                                 FileUpload::make('image')
                                     ->label('Service Image')
                                     ->image()
-                                    ->directory('services')
-                                    ->required(),
+                                    ->directory('services'),
 
                                 FileUpload::make('icon')
                                     ->label('Service Icon')
@@ -101,8 +98,7 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
                                     ->directory('service_icons')
                                     ->acceptedFileTypes(['image/svg+xml', 'image/png', 'image/jpeg', 'image/webp'])
                                     ->image()
-                                    ->maxSize(1024)
-                                    ->required(),
+                                    ->maxSize(1024),
 
                                 TextInput::make('title')
                                     ->label('Service Title')
@@ -112,7 +108,7 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
 
                                 Textarea::make('description')
                                     ->label('Description')
-                                    ->rows(4),
+                                    ->rows(4)->columnSpanFull(),
 
                             ])
                             ->columns(3),

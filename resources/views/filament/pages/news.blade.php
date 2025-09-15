@@ -1,74 +1,67 @@
 @extends('home')
 @section('content')
 
- <section class="news-hero">
-      <div class="container">
-        <h1>{{ $news['hero_title'] ?? ''}}</h1>
-        <p>{{ $news['hero_subtitle'] ?? ''}}</p>
+<main id="primary" class="site-main">
+  <section class="banner">
+    <li class="slides__item">
+      <img src="{{ asset('storage/'.($news['banner_image'] ?? 'fallback.png')) }}"
+        onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp" class="leader-image" />
+      <div class="slides__item--content">
+        <div class="uk-container">
+
+          <h1 class="slides-title">{{ $news['banner_title'] ?? '' }}</h1>
+        </div>
       </div>
-    </section>
-
-    <main class="news-content">
-      <div class="news-grid">
+    </li>
+  </section>
+  <!-- Project Block -->
+  <section class="uk-section section-projects">
+    <div class="uk-container">
+      <div class="main-title-wrap">
+        <div class="uk-flex uk-flex-middle">
+          <div>
+            <h2 class="main-title">{{ $news['banner_title'] ?? ''}}</h2>
+          </div>
+        </div>
+      </div>
+      <div class="uk-grid uk-grid-medium" data-uk-grid>
         @if(!empty($news['articles']))
-        @foreach ($news['articles'] as $article)
-           <article class="news-card">
-          <img 
-            src="{{ asset('/storage/'.$article['image']) }}" 
-                onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
+        @foreach ($news['articles'] as $publication)
 
-            alt="APU Nepal Annual Gathering 2024"
-            class="news-image"
-          />
-          <div class="news-body">
-            <span class="news-category">{{ $article['category'] ?? ''}}</span>
-            <h2 class="news-title">{{ $article['title'] ?? ''}}</h2>
-            <p class="news-excerpt">
-              {!! $article['excerpt'] ?? ''!!}
-            </p>
-            <div class="news-meta">
-              @php
-                $date = \Carbon\Carbon::parse($article['date']);
-
-            @endphp
-              <span class="news-date">{{ $date->format('F j, Y') }}</span>
-              <a href="{{ $article['read_more_link'] ?? '' }}" class="read-more">Read More</a>
+        <div class="uk-width-1-3@m">
+          <div class="project-card">
+            <a href="#">
+              {{-- <span class="slug">{{ $publication['slug'] ?? ''}}</span> --}}
+              <img src="{{ asset('storage/'.$publication['image']) }}"
+                onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
+                class="leader-image" />
+            </a>
+            <div class="project-description">
+              <h3 class="project-title">
+                <a href="#">
+                  {{$publication['title'] ?? ''}}
+                </a>
+              </h3>
+              <p>
+                {{$publication['excerpt'] ?? ''}}
+              </p>
+              <a href="#" class="anchor-text"> Learn More </a>
             </div>
           </div>
-        </article>
+        </div>
         @endforeach
         @endif
-       
 
-        {{-- <article class="news-card">
-          <img 
-            src="https://images.unsplash.com/photo-1559136555-9303baea8ebd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-            alt="Scholarship Program Launch"
-            class="news-image"
-          />
-          <div class="news-body">
-            <span class="news-category announcement">Announcement</span>
-            <h2 class="news-title">New Scholarship Program for Nepali Students</h2>
-            <p class="news-excerpt">
-              We're excited to announce the launch of our scholarship program supporting 
-              deserving Nepali students to pursue their dreams at APU. Applications now open!
-            </p>
-            <div class="news-meta">
-              <span class="news-date">February 28, 2024</span>
-              <a href="#" class="read-more">Read More</a>
-            </div>
-          </div>
-        </article> --}}
 
-       
       </div>
 
-      <section class="newsletter-signup">
-        <h3>{{ $news['newsletter_heading'] ?? ''}}</h3>
-        <p>{{ $news['newsletter_text'] ?? ''}}</p>
-        <livewire:subscriber />
+    </div>
+  </section>
+  <!-- Project Block -->
 
-       
-      </section>
-    </main>
+
+
+
+  <!-- partners block -->
+</main>
 @endsection

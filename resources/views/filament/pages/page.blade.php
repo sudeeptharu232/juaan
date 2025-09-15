@@ -9,14 +9,15 @@
         @php
         // dd($homepage_banners);
         @endphp
-        @if(!empty($homepage_banners))
-        @foreach ($homepage_banners as $banner)
+        @if(!empty($homepage_banners['homepage_banners']))
+        @foreach ($homepage_banners['homepage_banners'] as $banner)
         <li class="slides__item">
 
-          <img src="{{ asset('/storage/'.$banner['image']) }}" alt="mount_website"
+
+
+          <img src="{{ asset('storage/'.($banner['banner_image']??'fallback.png')) }}"
+            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
             style="width: 100%; height: 500px; object-fit: cover;" />
-
-
 
           <div class="slides__item--content">
             <div class="uk-container">
@@ -77,7 +78,7 @@
         @foreach ($about['services'] as $service)
         <div class="uk-width-1-3@m">
           <div class="services__wrapper">
-            <a href="{{ $service['link'] ?? ''}}">
+            <a href="/about">
 
               <div class="service__img">
                 <img src="{{ asset('storage/'.$service['image']) }}"
@@ -185,56 +186,59 @@
         <h2 class="main-title">Projects and Research</h2>
         <ul class="project__tabs" uk-switcher="connect: .project__container">
 
-        @if(!empty($projectCategory['items']))
-        @foreach ($projectCategory['items'] as $category)
-          
-        <li><a href="#">{{ $category['title'] }}</a></li>
-        @endforeach
-          
-        @endif
-        
+          @if(!empty($projectCategory['items']))
+          @foreach ($projectCategory['items'] as $category)
+
+          <li><a href="#">{{ $category['title'] }}</a></li>
+          @endforeach
+
+          @endif
+
         </ul>
       </div>
-     
-     <div class="uk-switcher project__container">
-            @if(!empty($projectCategory['items']))
-                @foreach ($projectCategory['items'] as $category)
-                    <div>
-                        <div class="uk-grid uk-grid-medium" data-uk-grid>
-                            @php
-                                // Filter publications for this category
-                                $categoryPublications = collect($publications['publications'] ?? [])
-                                    ->filter(fn($pub) => ($pub['project_category'] ?? '') === $category['title']);
-                            @endphp
 
-                            @foreach($categoryPublications as $pub)
-                                <div class="uk-width-1-3@m">
-                                    <div class="project-card">
-                                        <a href="#">
-                                            <span class="slug">{{ ucfirst($pub['slug'] ?? '') }}</span>
-                                            <img src="{{ asset('storage/'.$pub['image']) }}"
-                                                 onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" 
-                                                 alt="{{ $pub['title'] ?? '' }}" 
-                                                 class="leader-image" />
-                                        </a>
-                                        <div class="project-description">
-                                            <h3 class="project-title">
-                                                <a href="#">{{ $pub['title'] ?? '' }}</a>
-                                            </h3>
-                                            <p>{{ $pub['description'] ?? '' }}</p>
-                                            @if(!empty($pub['link']))
-                                                <a href="{{ $pub['link'] }}" class="anchor-text">Learn More</a>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-                            @endforeach
+      <div class="uk-switcher project__container">
+        @if(!empty($projectCategory['items']))
+        @foreach ($projectCategory['items'] as $category)
+        <div>
+          <div class="uk-grid uk-grid-medium" data-uk-grid>
+            @php
+            // Filter publications for this category
+            $categoryPublications = collect($publications['publications'] ?? [])
+            ->filter(fn($pub) => ($pub['project_category'] ?? '') === $category['title']);
+            @endphp
 
-                        </div>
-                    </div>
-                @endforeach
-            @endif
+            @foreach($categoryPublications->take(3) as $pub)
+            <div class="uk-width-1-3@m">
+              <div class="project-card">
+                <a href="#">
+                  <span class="slug">{{ ucfirst($pub['slug'] ?? '') }}</span>
+                  <img src="{{ asset('storage/'.$pub['image']) }}"
+                    onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
+                    alt="{{ $pub['title'] ?? '' }}" class="leader-image" />
+                </a>
+                <div class="project-description">
+                  <h3 class="project-title">
+                    <a href="#">{{ $pub['title'] ?? '' }}</a>
+                  </h3>
+                  <p>{{ $pub['description'] ?? '' }}</p>
+                  @if(!empty($pub['link']))
+                  <a href="{{ $pub['link'] }}" class="anchor-text">Learn More</a>
+                  @endif
+                </div>
+              </div>
+            </div>
+            @endforeach
+
+
+          </div>
+          <div class="load-more uk-text-center">
+            <a href="/publication" class="btn btn-primary"> View All </a>
+          </div>
         </div>
+        @endforeach
+        @endif
+      </div>
     </div>
   </section>
   <!-- Project Block -->
@@ -383,7 +387,7 @@
   <section class="events--block fx-slider uk-section uk-background-muted">
     <div class="uk-container">
       <div class="main-title-wrap uk-text-center">
-        <h2 class="main-title">{{ $news['hero_title'] ?? ''}}</h2>
+        <h2 class="main-title">{{ $news['banner_title'] ?? ''}}</h2>
       </div>
       <div class="flexslider">
         <ul class="slides">
@@ -478,7 +482,7 @@
         </ul>
       </div>
       <div class="load-more">
-        <a href="#" class="btn btn-primary"> View All Events </a>
+        <a href="/event" class="btn btn-primary"> View All Events </a>
       </div>
     </div>
   </section>

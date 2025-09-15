@@ -95,8 +95,8 @@ class Publication extends Page implements Forms\Contracts\HasForms
                                 Select::make('slug')
                                     ->label('Project Type')
                                     ->options([
-                                        'current' => 'Current Project',
-                                        'past'    => 'Past Project',
+                                        'Current Project' => 'Current Project',
+                                        'Past Project'    => 'Past Project',
                                     ])
                                     ->default('current')
                                     ->required(),
@@ -104,21 +104,22 @@ class Publication extends Page implements Forms\Contracts\HasForms
                                 Select::make('project_category')
                                     ->label('Project Category')
                                     ->options(function () {
-                                        $projectCategory = \App\Models\Setting::where('key', 'project_category')->value('value');
+                                        $services = \App\Models\Setting::where('key', 'about')->value('value');
 
-                                        if (!$projectCategory) {
+                                        if (!$services) {
                                             return [];
                                         }
 
-                                        $projectCategory = json_decode($projectCategory, true);
+                                        $services = json_decode($services, true);
 
-                                        // Map titles as key => value
-                                        return collect($projectCategory['items'] ?? [])->mapWithKeys(function ($item) {
+                                        // Expecting structure like: ['items' => [ ['title' => 'Education Support'], ... ]]
+                                        return collect($services['services'] ?? [])->mapWithKeys(function ($item) {
                                             return [$item['title'] => $item['title']];
                                         })->toArray();
                                     })
                                     ->required()
                                     ->placeholder('Select Project Category'),
+
 
                             ])
                             ->columns(1)

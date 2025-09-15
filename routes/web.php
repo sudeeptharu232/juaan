@@ -2,6 +2,8 @@
 
 use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 
 use Carbon\Carbon;
 
@@ -60,17 +62,9 @@ Route::get('/events', function () {
         true
     );
 
-    $today = Carbon::today();
-
-    $upcoming = collect($events['event_list'] ?? [])->filter(function ($event) use ($today) {
-        return Carbon::parse($event['date'])->isFuture() || Carbon::parse($event['date'])->isToday();
-    });
-
-    $past = collect($events['event_list'] ?? [])->filter(function ($event) use ($today) {
-        return Carbon::parse($event['date'])->isPast();
-    });
+  
     // dd($events);
-    return view('filament.pages.event', compact('events', 'upcoming', 'past'));
+    return view('filament.pages.event', compact('events'));
 });
 Route::get('/about', function () {
     $about = json_decode(
@@ -80,13 +74,7 @@ Route::get('/about', function () {
     // dd($about);
     return view('filament.pages.about', compact('about'));
 });
-Route::get('/join', function () {
-    $join = json_decode(
-        Setting::where('key', 'join')->value('value'),
-        true
-    );
-    return view('filament.pages.join', compact('join'));
-});
+
 Route::get('/news', function () {
     $news = json_decode(
         Setting::where('key', 'news')->value('value'),
@@ -95,14 +83,7 @@ Route::get('/news', function () {
     // dd($news);
     return view('filament.pages.news', compact('news'));
 });
-Route::get('/alumni', function () {
-    $alumni = json_decode(
-        Setting::where('key', 'alumni')->value('value'),
-        true
-    );
-    // dd($alumni);
-    return view('filament.pages.alumni', compact('alumni'));
-});
+
 Route::get('/contact', function () {
     $contact = json_decode(
         Setting::where('key', 'contact')->value('value'),

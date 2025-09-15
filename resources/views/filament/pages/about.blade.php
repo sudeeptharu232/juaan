@@ -60,7 +60,6 @@
                 <div class="main-title-wrap uk-text-center">
                     <h2 class="main-title">Thematic Areas of Professionals Services</h2>
                 </div>
-
                 <div class="uk-grid uk-grid-medium uk-flex-center" data-uk-grid data-uk-height-match="target: div > .services__wrapper">
                     @if (!empty($about['services']))
                         @foreach ($about['services'] as $service)
@@ -68,7 +67,7 @@
                         <div class="uk-width-1-3@m">
                             <div class="services__wrapper">
                                 <img src="{{ ('storage/'.$service['icon'])  }}" alt="">
-                                <h3>{{ $service['title'] ?? '' }}</h3>
+                                <h3 style="color: #013e58">{{ $service['title'] ?? '' }}</h3>
                             </div>
                         </div>
                         @endforeach

@@ -10,13 +10,12 @@
                 <div class="info-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <span>Address:</span>
-                    <br>
                     {{ $contact['address'] ?? '' }}
                 </div>
                 <div class="info-item">
                     <i class="fas fa-envelope"></i>
                     <span>Email:</span>
-                    <ul>
+                    <ul style="">
                    @if(!empty($contact['emails']))
                         @foreach ($contact['emails'] as $email)
                             <li>
@@ -40,6 +39,14 @@
 
                    @endif
                    </ul>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <span>Location:</span>
+                    <div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden;">
+
+                   {!! $settings['map'] ?? '' !!}
+                    </div>
                 </div>
             </div>
             <div class="divider-border"></div>

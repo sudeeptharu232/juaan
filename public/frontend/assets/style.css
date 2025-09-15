@@ -239,9 +239,11 @@ h6 {
   position: relative;
 }
 .info-item ul {
-   list-style: none; /* removes bullets */
-    padding-left: 0;  /* optional: remove left indentation */
-    margin-left: 0; 
+   list-style: none;
+    /* padding-left: 0; 
+    margin-left: 0;  */
+    margin: 0;
+    padding: 0;
 }
 .slides__item img {
   display: block;
@@ -2965,6 +2967,8 @@ textarea:focus {
   left: 0;
   top: 0;
   width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
   padding: 30px;
 }
 
@@ -2975,14 +2979,16 @@ textarea:focus {
 .services__content .anchor-text::before {
   background: #fff;
 }
-
+.blue_color{
+  color: #013e58;
+}
 .services__wrapper h3 {
   font-size: 23px;
   line-height: 1.2;
   margin: 0;
   text-align: center;
   font-weight: bold;
-  color: #013e58;
+  color: #fff;
   margin-bottom: 12px;
 }
 

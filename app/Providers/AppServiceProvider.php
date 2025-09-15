@@ -26,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
          $settings = Setting::whereIn('key', [
         'quick_links',
         'social_links',
+        'map',
         'policy_think_tank',
         'strategic_partners',
         'international_agencies',

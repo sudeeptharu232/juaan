@@ -87,6 +87,7 @@
                         <li><a href="/about">Who We Are</a></li>
                         <li><a href="/events">What we do</a></li>
                         <li><a href="/publication">Publications</a></li>
+                        <li><a href="/news">News & Updates</a></li>
                         <li><a href="/contact">Contact </a></li>
                     </ul>
                 </div>

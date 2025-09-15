@@ -71,10 +71,25 @@ class SettingsTableSeeder extends Seeder
                 'key' => 'map',
                 'value' => '<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4562.836892170491!2d85.31590852637976!3d27.701261176186122!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19aaefffffff%3A0xf9b51a8fe0c38804!2sSainik%20Tudikhel!5e1!3m2!1sen!2snp!4v1754804279290!5m2!1sen!2snp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
             ],
-            // [
-            //     'key' => 'homepage_banners',
-            //     'value' => json_encode([])
-            // ],
+            [
+                'key'   => 'homepage_banners',
+                'value' => json_encode([
+                    'homepage_banners' => [
+                        [
+                            'image' => 'banners/banner1.jpg',
+                            'title' => 'Welcome to Our Organization',
+                        ],
+                        [
+                            'image' => 'banners/banner2.jpg',
+                            'title' => 'Empowering Communities Across Nepal',
+                        ],
+                        [
+                            'image' => 'banners/banner3.jpg',
+                            'title' => 'Innovative Governance for a Better Future',
+                        ],
+                    ],
+                ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            ],
             // [
             //     'key' => 'intro_welcome_text',
             //     'value' => 'MSK Global Pvt. Ltd.'
@@ -107,23 +122,37 @@ class SettingsTableSeeder extends Seeder
             //     'key' => 'intro_highlights',
             //     'value' => json_encode([])
             // ],
+            [
+                'key'   => 'contact',
+                'value' => json_encode([
+                    'hero_title'    => 'Get in Touch with Us',
+                    'hero_subtitle' => 'We are here to assist you. Reach out to us anytime.',
 
-            // [
-            //     'key' => 'service_welcome_text',
-            //     'value' => 'Our Services'
-            // ],
-            // [
-            //     'key' => 'service_title',
-            //     'value' => 'Comprehensive Business Solutions '
-            // ],
-            // [
-            //     'key' => 'service_description',
-            //     'value' => 'MSK Global offers specialized services designed to help international companies successfully navigate and thrive in Nepal\'s business landscape, with particular expertise in Japan-Nepal business relations.'
-            // ],
-            // [
-            //     'key' => 'services',
-            //     'value' => json_encode([])
-            // ],
+                    'address'       => 'Thamel, Kathmandu, Nepal',
+
+                    'phones' => [
+                        ['number' => '+977-1-4444444'],
+                        ['number' => '+977-9841234567'],
+                    ],
+
+                    'emails' => [
+                        ['email' => 'info@apunepal.org'],
+                        ['email' => 'president@apunepal.org'],
+                    ],
+
+                    'response_time' => 'We typically respond within 24 hours during business days',
+
+                    'office_hours' => [
+                        ['day' => 'Monday - Friday', 'time' => '09:00 AM - 05:00 PM'],
+                        ['day' => 'Saturday', 'time' => '10:00 AM - 02:00 PM'],
+                        ['day' => 'Sunday', 'time' => 'Closed'],
+                    ],
+
+                    'map_text' => 'Interactive Map Coming Soon - Thamel, Kathmandu',
+                ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            ],
+
+
             [
                 'key' => 'header_logo',
                 'value' => null
@@ -140,8 +169,7 @@ class SettingsTableSeeder extends Seeder
                         ['label' => 'Home', 'url' => '/'],
                         ['label' => 'About Us', 'url' => '/about'],
                         ['label' => 'News & Updates', 'url' => '/news'],
-                        ['label' => 'Events', 'url' => '/events'],
-                        ['label' => 'Join Us', 'url' => '/join'],
+                        ['label' => 'Executive Members', 'url' => '/'],
                         ['label' => 'Contact', 'url' => '/contact'],
                     ],
                 ]),
@@ -185,10 +213,10 @@ class SettingsTableSeeder extends Seeder
                 'value' => json_encode([
                     'title' => 'Resources',
                     'links' => [
-                        ['label' => 'Alumni Directory', 'url' => '/alumni'],
-                        ['label' => 'Career Opportunities', 'url' => '/careers'],
-                        ['label' => 'Mentorship Program', 'url' => '/mentorship'],
-                        ['label' => 'Newsletter', 'url' => '/newsletter'],
+                        ['label' => 'Career', 'url' => '/contact'],
+                        ['label' => 'Publications', 'url' => '/publication'],
+                        ['label' => 'Events', 'url' => '/events'],
+                        ['label' => 'Newsletter', 'url' => '/contact'],
                     ],
                 ]),
             ],
@@ -197,17 +225,17 @@ class SettingsTableSeeder extends Seeder
                 'value' => json_encode([
                     [
                         'label' => 'Facebook',
-                        'url' => 'https://facebook.com/apunepal',
+                        'url' => 'https://facebook.com/cigpnepal',
                         'icon' => 'social_icons/facebook.svg'
                     ],
                     [
                         'label' => 'LinkedIn',
-                        'url' => 'https://linkedin.com/company/apunepal',
+                        'url' => 'https://linkedin.com/company/cigpnepal',
                         'icon' => 'social_icons/linkedin.svg'
                     ],
                     [
                         'label' => 'Twitter',
-                        'url' => 'https://twitter.com/apunepal',
+                        'url' => 'https://twitter.com/cigpnepal',
                         'icon' => 'social_icons/twitter.svg'
                     ],
                 ]),
@@ -226,8 +254,252 @@ class SettingsTableSeeder extends Seeder
                 ]),
             ],
 
+            [
+                'key' => 'about',
+                'value' => json_encode([
 
+                    'banner_image' => 'banners/default.jpg',
+                    'banner_title' => 'About CIGP',
 
+                    'about_heading' => 'Who We Are',
+                    'about_content' => '<h1>CIGP Establishment</h1><p><strong>The Centre for Innovative Governance Practices (CIGP)</strong> is a not-for-profit organization established in August 2020. Even if the organization is new, its members are experienced professionals with national and international experience in a wide range of governance and development issues for more than 3 decades.</p>
+                            <p>The registration documents related to CIGP are attached as <em>Annex 1: Registration Documents</em>.</p>
+
+                            <h3>Technical Competency</h3>
+                            <p>CIGP has strong competency in governance, institution building and public-sector management. Other areas of strength include: federalism, including governance arrangements for all three spheres of government, economic growth and development, and social inclusion. CIGP provides professional services to development agencies, including research, communications and training.</p>
+
+                            <p>Its members bring in significant experience in diverse fields of governance, economy, and management, including capacity building. The proposed trainers for this program have long experience of conducting trainings on various contemporary subjects.</p>
+
+                            <p>CIGP is working with institutions in the public sector, civil society, and the private sectors to promote policy and programme implementation by helping implementing agencies to develop capacity, inclusivity, and resilience. CIGP’s agenda for institutional transformation includes specific arrangements to serve the interest of vulnerable communities.</p>',
+                    'services' => [
+                        [
+                            'image' => 'services/service1.jpg',
+                            'icon' => 'service_icons/icon1.svg',
+                            'title' => 'Governance',
+                            'link' => '/services/education',
+                            'description' => '
+                  Good governance fosters transparency, accountability, and inclusivity, ensuring sustainable progress.
+                  Strong policies and ethical leadership drive societal growth, empowering communities through equitable decision-making.
+                 ',
+                        ],
+                        [
+                            'image' => 'services/service2.jpg',
+                            'icon' => 'service_icons/icon2.svg',
+                            'title' => 'Public Finance and Financial Management',
+                            'link' => '/services/healthcare',
+                            'description' => '
+                  Efficient public finance ensures sustainable economic growth by optimizing resource allocation and fiscal policies. 
+                  Transparent budgeting, responsible expenditure, and strategic financial planning.
+                  ',
+                        ],
+                        [
+                            'image' => 'services/service3.jpg',
+                            'icon' => 'service_icons/icon3.svg',
+                            'title' => 'Human Resource Development',
+                            'link' => '/services/community',
+                            'description' => '
+                  Human resource development enhances skills, knowledge, and productivity, fostering a dynamic and competitive workforce.
+                  Through training, education, and leadership initiatives, organizations empower individuals for growth.
+                   ',
+                        ],
+                        [
+                            'image' => 'services/service3.jpg',
+                            'icon' => 'service_icons/icon3.svg',
+                            'title' => 'Others',
+                            'link' => '/services/community',
+                            'description' => '
+                  The social sector plays a vital role in community well-being through education, healthcare, and social services.
+                   Strengthening policies, fostering inclusivity, and ensuring resource accessibility drive sustainable impact.
+                    ',
+                        ],
+                        [
+                            'image' => 'services/service3.jpg',
+                            'icon' => 'service_icons/icon3.svg',
+                            'title' => 'Social Sector',
+                            'link' => '/services/community',
+                            'description' => '
+                  Various sectors contribute to societal progress through innovation, policy development, and strategic initiatives.
+                  Effective governance, resource management, and collaboration drive sustainable growth. 
+                  ',
+                        ],
+                    ],
+
+                    'about_title' => 'We’re Non-Profit Charity & NGO Organization',
+                    'about_description' => '
+              Founded in August 2020, our organization is dedicated to driving positive change through impactful initiatives. Though newly established, our team comprises seasoned professionals with decades of expertise in social welfare, community development, and global humanitarian efforts. We strive to empower communities, promote sustainable development, and create meaningful change for a better future.
+              ',
+                    'about_image' => 'about/images/about.jpg',
+                    'about_link' => '#',
+                ],),
+            ],
+            [
+                'key'   => 'publications',
+                'value' => json_encode([
+                    'banner_title'     => 'Workshops & Publications',
+                    'banner_sub_title' => 'Workshops & Publications',
+                    'heading'          => 'Workshops & Publications',
+                    'banner_image'     => 'publications/banner/default.jpg',
+
+                    'publications' => [
+                        [
+                            'image'            => 'publications/images/pub1.jpg',
+                            'title'            => 'Capacity Building Workshop on Federal Governance',
+                            'description'      => 'This workshop aimed to strengthen local governments by providing practical tools and frameworks for federal governance.',
+                            'link'             => '/publications/capacity-building',
+                            'slug'             => 'Current Project',
+                            'project_category' => 'Governance',
+                        ],
+                        [
+                            'image'            => 'publications/images/pub2.jpg',
+                            'title'            => 'Research Report on Social Inclusion',
+                            'description'      => 'An in-depth research publication on promoting inclusive governance practices across Nepal.',
+                            'link'             => '/publications/social-inclusion',
+                            'slug'             => 'Past Project',
+                            'project_category' => 'Governance',
+                        ],
+                        [
+                            'image'            => 'publications/images/pub3.jpg',
+                            'title'            => 'Workshop on Community Resilience',
+                            'description'      => 'Interactive workshop with civil society organizations focusing on resilience and capacity building.',
+                            'link'             => '/publications/community-resilience',
+                            'slug'             => 'Current Project',
+                            'project_category' => 'Governance',
+                        ],
+                        [
+                            'image'            => 'publications/images/pub1.jpg',
+                            'title'            => 'Capacity Building Workshop on Federal Governance',
+                            'description'      => 'This workshop aimed to strengthen local governments by providing practical tools and frameworks for federal governance.',
+                            'link'             => '/publications/capacity-building',
+                            'slug'             => 'Current Project',
+                            'project_category' => 'Human Resource Development',
+                        ],
+                        [
+                            'image'            => 'publications/images/pub2.jpg',
+                            'title'            => 'Research Report on Social Inclusion',
+                            'description'      => 'An in-depth research publication on promoting inclusive governance practices across Nepal.',
+                            'link'             => '/publications/social-inclusion',
+                            'slug'             => 'Past Project',
+                            'project_category' => 'Social Sector',
+                        ],
+                        [
+                            'image'            => 'publications/images/pub3.jpg',
+                            'title'            => 'Workshop on Community Resilience',
+                            'description'      => 'Interactive workshop with civil society organizations focusing on resilience and capacity building.',
+                            'link'             => '/publications/community-resilience',
+                            'slug'             => 'Current Project',
+                            'project_category' => 'Others',
+                        ],
+                    ],
+                ], JSON_PRETTY_PRINT),
+            ],
+[
+                'key'   => 'events',
+                'value' => json_encode([
+                    'banner_title' => 'Workshops & Events',
+                    'heading'      => 'Workshops & Events',
+                    'banner_image' => 'events/banner/default.jpg',
+
+                    'events' => [
+                        [
+                            'image'       => 'events/images/event1.jpg',
+                            'title'       => 'Capacity Building Workshop',
+                            'description' => 'An interactive workshop designed to strengthen the capacity of local government officials in governance and service delivery.',
+                            'link'        => '/events/capacity-building',
+                            'date'        => '2025-09-25',
+                            'time'        => '10:00',
+                        ],
+                        [
+                            'image'       => 'events/images/event2.jpg',
+                            'title'       => 'Annual Governance Forum',
+                            'description' => 'A forum bringing together policymakers, practitioners, and researchers to discuss contemporary governance challenges and solutions.',
+                            'link'        => '/events/governance-forum',
+                            'date'        => '2025-11-05',
+                            'time'        => '14:30',
+                        ],
+                        [
+                            'image'       => 'events/images/event3.jpg',
+                            'title'       => 'Community Engagement Seminar',
+                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
+                            'link'        => '/events/community-engagement',
+                            'date'        => '2026-01-15',
+                            'time'        => '09:00',
+                        ],
+                        [
+                            'image'       => 'events/images/event3.jpg',
+                            'title'       => 'Community Engagement Seminar',
+                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
+                            'link'        => '/events/community-engagement',
+                            'date'        => '2024-01-15',
+                            'time'        => '09:00',
+                        ],
+                        [
+                            'image'       => 'events/images/event3.jpg',
+                            'title'       => 'Community Engagement Seminar',
+                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
+                            'link'        => '/events/community-engagement',
+                            'date'        => '2024-01-15',
+                            'time'        => '09:00',
+                        ],
+                        [
+                            'image'       => 'events/images/event3.jpg',
+                            'title'       => 'Community Engagement Seminar',
+                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
+                            'link'        => '/events/community-engagement',
+                            'date'        => '2024-01-15',
+                            'time'        => '09:00',
+                        ],
+                        [
+                            'image'       => 'events/images/event3.jpg',
+                            'title'       => 'Community Engagement Seminar',
+                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
+                            'link'        => '/events/community-engagement',
+                            'date'        => '2024-01-15',
+                            'time'        => '09:00',
+                        ],
+                    ],
+                ], JSON_PRETTY_PRINT),
+            ],
+            [
+                'key'   => 'news',
+                'value' => json_encode([
+                    'banner_title'    => 'Latest News & Updates',
+                    'banner_subtitle' => 'Stay informed about our latest initiatives',
+                    'banner_image'    => 'news/banner/default.jpg',
+
+                    'articles' => [
+                        [
+                            'category'      => 'Governance',
+                            'title'         => 'Federal Governance Workshop Concludes Successfully',
+                            'excerpt'       => 'The workshop brought together officials from across the country to discuss best practices in federal governance.',
+                            'date'          => '2025-09-10',
+                            'color'         => 'blue',
+                            'read_more_link'=> '/news/federal-governance-workshop',
+                            'image'         => 'news/article1.jpg',
+                        ],
+                        [
+                            'category'      => 'Social Inclusion',
+                            'title'         => 'Research on Inclusive Governance Published',
+                            'excerpt'       => 'A new research report highlights the importance of inclusive policies and practices in Nepal’s public sector.',
+                            'date'          => '2025-08-20',
+                            'color'         => 'green',
+                            'read_more_link'=> '/news/inclusive-governance-report',
+                            'image'         => 'news/article2.jpg',
+                        ],
+                        [
+                            'category'      => 'Community Development',
+                            'title'         => 'Community Engagement Seminar Held in Lalitpur',
+                            'excerpt'       => 'Local communities participated in interactive sessions to enhance engagement and governance practices.',
+                            'date'          => '2025-07-15',
+                            'color'         => 'red',
+                            'read_more_link'=> '/news/community-engagement-seminar',
+                            'image'         => 'news/article3.jpg',
+                        ],
+                    ],
+
+                    'newsletter_heading' => 'Stay Updated',
+                    'newsletter_text'    => 'Subscribe to our newsletter to receive the latest news, events, and publications from CIGP.',
+                ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
+            ],
 
         ]);
     }

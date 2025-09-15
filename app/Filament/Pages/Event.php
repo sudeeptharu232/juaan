@@ -13,8 +13,9 @@ use App\Models\Setting;
 use Filament\Notifications\Notification;
 use Filament\Forms\Components\FileUpload;
 use Filament\Actions;
-use Filament\Forms\Components\Select;  
-
+use Filament\Forms\Components\Select;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\TimePicker;
@@ -43,9 +44,9 @@ class Event extends Page implements Forms\Contracts\HasForms
         }
     }
 
-public function form(Form $form): Form
+    public function form(Form $form): Form
     {
-       return $form
+        return $form
             ->schema([
                 // Banner Section
                 Section::make('Banner')
@@ -57,7 +58,7 @@ public function form(Form $form): Form
                         TextInput::make('heading')
                             ->label('Heading')
                             ->default('Workshops & Events'),
-                            // ->required(),
+                        // ->required(),
 
                         FileUpload::make('banner_image')
                             ->label('Banner Image')
@@ -91,16 +92,16 @@ public function form(Form $form): Form
                                     ->label('Learn More Link')
                                     ->url()
                                     ->nullable(),
-                                    // Add Date and Time
-                DatePicker::make('date')
-                    ->label('Event Date')
-                    ->required()
-                    ->native(false), // for nice UI calendar
+                                // Add Date and Time
+                                DatePicker::make('date')
+                                    ->label('Event Date')
+                                    ->required()
+                                    ->native(false), // for nice UI calendar
 
-                TimePicker::make('time')
-                    ->label('Event Time')
-                    ->required()
-                    ->withoutSeconds()
+                                TimePicker::make('time')
+                                    ->label('Event Time')
+                                    ->required()
+                                    ->withoutSeconds()
                             ])
                             ->columns(1)
                             ->minItems(1),
