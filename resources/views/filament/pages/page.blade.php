@@ -418,67 +418,7 @@
           @endforeach
 
           @endif
-          {{-- <li>
-            <div class="project-card">
-              <a href="#">
-                <span class="slug">07 Sep,22</span>
-                <img src="./assets/img/Rounak Tag.jpg" alt="campaign_19" />
-              </a>
-              <div class="project-description">
-                <h3 class="project-title">
-                  <a href="#"> TAG Meetings </a>
-                </h3>
-                <p>
-                  The effectiveness of collaborative TAG meetings in improving midwifery skills among pre-service and
-                  in-service trainees is crucial for enhancing maternal and neonatal care.
-                  By integrating evidence-based practices and fostering continuous professional development,
-                </p>
-                <a href="#" class="anchor-text"> Learn More </a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="project-card">
-              <a href="#">
-                <span class="slug">07 Sep,22</span>
-                <img src="./assets/img/Roaunak Helping babies.jpg" alt="campaign_19" />
-              </a>
-              <div class="project-description">
-                <h3 class="project-title">
-                  <a href="#">
-                    Hospital Level Refresher Training on...
-                  </a>
-                </h3>
-                <p>
-                  The effectiveness of simulation-based education in improving midwifery skills among both pre-service
-                  and in-service trainees from selected institutes in Nepal is critical for enhancing the quality of
-                  maternal and neonatal care.
-                </p>
-                <a href="#" class="anchor-text"> Learn More </a>
-              </div>
-            </div>
-          </li>
-          <li>
-            <div class="project-card">
-              <a href="#">
-                <span class="slug">07 Sep,22</span>
-                <img src="./assets/img/Rounak Education.jpg" alt="campaign_19" />
-              </a>
-              <div class="project-description">
-                <h3 class="project-title">
-                  <a href="#">
-                    Simulated Based Education- Operational...
-                  </a>
-                </h3>
-                <p>
-                  The effectiveness of simulation-based education in advancing midwifery skills among pre-service and
-                  in-service trainees from selected institutes in Nepal plays a pivotal role in improving maternal and
-                  neonatal healthcare.
-                </p>
-                <a href="#" class="anchor-text"> Learn More </a>
-              </div>
-            </div>
-          </li> --}}
+         
         </ul>
       </div>
       <div class="load-more">
