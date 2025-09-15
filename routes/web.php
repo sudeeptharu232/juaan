@@ -6,7 +6,7 @@ use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 
 use Carbon\Carbon;
-
+use Illuminate\Http\Request;
 
 Route::get('/', function () {
     $home = json_decode(
@@ -56,15 +56,38 @@ Route::get('/', function () {
     // dd($homepage_banners);
     return view('filament/pages/page', compact('home', 'homepage_banners', 'news', 'past', 'upcoming', 'about','publications','projectCategory'));
 });
-Route::get('/events', function () {
-    $events = json_decode(
+Route::get('/events', function (Request $request) {
+   $eventsData = json_decode(
         Setting::where('key', 'events')->value('value'),
         true
     );
-
-  
-    // dd($events);
-    return view('filament.pages.event', compact('events'));
+    
+    $allEvents = $eventsData['events'] ?? [];
+    $perPage = 6; // Number of events per page
+    $currentPage = $request->get('page', 1);
+    $offset = ($currentPage - 1) * $perPage;
+    
+    // Get events for current page
+    $events = array_slice($allEvents, $offset, $perPage);
+    
+    // Calculate pagination data
+    $totalEvents = count($allEvents);
+    $totalPages = ceil($totalEvents / $perPage);
+    
+    $pagination = [
+        'current_page' => $currentPage,
+        'total_pages' => $totalPages,
+        'per_page' => $perPage,
+        'total' => $totalEvents,
+        'has_prev' => $currentPage > 1,
+        'has_next' => $currentPage < $totalPages,
+        'prev_page' => $currentPage > 1 ? $currentPage - 1 : null,
+        'next_page' => $currentPage < $totalPages ? $currentPage + 1 : null,
+    ];
+    
+    $eventsData['events'] = $events;
+    
+    return view('filament.pages.event', compact('eventsData', 'pagination'));
 });
 Route::get('/about', function () {
     $about = json_decode(
@@ -75,13 +98,38 @@ Route::get('/about', function () {
     return view('filament.pages.about', compact('about'));
 });
 
-Route::get('/news', function () {
-    $news = json_decode(
+Route::get('/news', function (Request $request) {
+    $newsData = json_decode(
         Setting::where('key', 'news')->value('value'),
         true
     );
-    // dd($news);
-    return view('filament.pages.news', compact('news'));
+    
+    $allArticles = $newsData['articles'] ?? [];
+    $perPage = 9; // Number of news articles per page
+    $currentPage = $request->get('page', 1);
+    $offset = ($currentPage - 1) * $perPage;
+    
+    // Get articles for current page
+    $articles = array_slice($allArticles, $offset, $perPage);
+    
+    // Calculate pagination data
+    $totalArticles = count($allArticles);
+    $totalPages = ceil($totalArticles / $perPage);
+    
+    $pagination = [
+        'current_page' => $currentPage,
+        'total_pages' => $totalPages,
+        'per_page' => $perPage,
+        'total' => $totalArticles,
+        'has_prev' => $currentPage > 1,
+        'has_next' => $currentPage < $totalPages,
+        'prev_page' => $currentPage > 1 ? $currentPage - 1 : null,
+        'next_page' => $currentPage < $totalPages ? $currentPage + 1 : null,
+    ];
+    
+    $newsData['articles'] = $articles;
+    
+    return view('filament.pages.news', compact('newsData', 'pagination'));
 });
 
 Route::get('/contact', function () {
