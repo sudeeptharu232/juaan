@@ -448,14 +448,7 @@ class SettingsTableSeeder extends Seeder
                             'date'        => '2024-01-15',
                             'time'        => '09:00',
                         ],
-                        [
-                            'image'       => 'events/images/event3.jpg',
-                            'title'       => 'Community Engagement Seminar',
-                            'description' => 'This seminar focuses on promoting participatory governance and encouraging inclusive community engagement strategies.',
-                            'link'        => '/events/community-engagement',
-                            'date'        => '2024-01-15',
-                            'time'        => '09:00',
-                        ],
+                      
                     ],
                 ], JSON_PRETTY_PRINT),
             ],
