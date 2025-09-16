@@ -3233,7 +3233,9 @@ textarea:focus {
   .header-navigation {
     display: none !important;
   }
-
+.uk-first-column{
+  text-align: center;
+}
   .hamburger {
     display: flex;
     align-items: center;     
