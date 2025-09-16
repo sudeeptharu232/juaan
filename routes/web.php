@@ -103,7 +103,7 @@ Route::get('/news', function (Request $request) {
         Setting::where('key', 'news')->value('value'),
         true
     );
-    
+    // dd($newsData);
     $allArticles = $newsData['articles'] ?? [];
     $perPage = 6; // Number of news articles per page
     $currentPage = $request->get('page', 1);
@@ -131,6 +131,58 @@ Route::get('/news', function (Request $request) {
     
     return view('filament.pages.news', compact('newsData', 'pagination'));
 });
+Route::get('/news/{slug}', function ($slug) {
+    $newsData = json_decode(Setting::where('key', 'news')->value('value'), true);
+
+    $article = collect($newsData['articles'] ?? [])->firstWhere('slug', $slug);
+// dd($article);
+    if (!$article) {
+        abort(404);
+    }
+        $articles = collect($newsData['articles'] ?? []);
+
+        $related = $articles
+        ->where('slug', '!=', $slug)
+        ->sortByDesc('date')
+        ->take(3);
+    return view('filament.pages.single-news', compact('article','related'));
+})->name('news.single');
+
+Route::get('/publication/{slugs}', function ($slugs) {
+    $newsData = json_decode(Setting::where('key', 'publications')->value('value'), true);
+
+    $article = collect($newsData['publications'] ?? [])->firstWhere('slugs', $slugs);
+// dd($article);
+    if (!$article) {
+        abort(404);
+    }
+        $articles = collect($newsData['publications'] ?? []);
+
+        $related = $articles
+        ->where('slugs', '!=', $slugs)
+        // ->sortByDesc('date')
+        ->take(3);
+        // dd($newsData,$related);
+    return view('filament.pages.single-publication', compact('article','related'));
+})->name('publication.single');
+
+Route::get('/event/{slug}', function ($slug) {
+    $newsData = json_decode(Setting::where('key', 'events')->value('value'), true);
+// dd($newsData);
+    $article = collect($newsData['events'] ?? [])->firstWhere('slug', $slug);
+// dd($article);
+    if (!$article) {
+        abort(404);
+    }
+        $articles = collect($newsData['events'] ?? []);
+
+        $related = $articles
+        ->where('slug', '!=', $slug)
+        // ->sortByDesc('date')
+        ->take(3);
+        // dd($newsData,$related);
+    return view('filament.pages.single-event', compact('article','related'));
+})->name('event.single');
 
 Route::get('/contact', function () {
     $contact = json_decode(

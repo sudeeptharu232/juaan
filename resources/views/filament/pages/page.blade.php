@@ -211,7 +211,7 @@
             @foreach($categoryPublications->take(3) as $pub)
             <div class="uk-width-1-3@m">
               <div class="project-card">
-                <a href="#">
+                <a href="{{ route('publication.single', $pub['slugs']) }}">
                   <span class="slug">{{ ucfirst($pub['slug'] ?? '') }}</span>
                   <img src="{{ asset('storage/'.$pub['image']) }}"
                     onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
@@ -219,11 +219,11 @@
                 </a>
                 <div class="project-description">
                   <h3 class="project-title">
-                    <a href="#">{{ $pub['title'] ?? '' }}</a>
+                    <a href="{{ route('publication.single', $pub['slugs']) }}">{{ $pub['title'] ?? '' }}</a>
                   </h3>
-                  <p>{{ $pub['description'] ?? '' }}</p>
+                  <p>{!! \Illuminate\Support\Str::limit($pub['description'] ?? '', 100, '...') !!}</p>
                   @if(!empty($pub['link']))
-                  <a href="{{ $pub['link'] }}" class="anchor-text">Learn More</a>
+                  <a href="{{ route('publication.single', $pub['slugs']) }}" class="anchor-text">Learn More</a>
                   @endif
                 </div>
               </div>
@@ -267,22 +267,22 @@
             @if($latestUpcoming)
 
             <div class="project-card">
-              <a href="{{$latestUpcoming['link']}}">
+              <a href="{{ route('event.single', $latestUpcoming['slug']) }}">
                 <img src="{{ asset('storage/'.$latestUpcoming['image']) }}"
                   onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
                   class="leader-image" />
               </a>
               <div class="project-description">
                 <h3 class="project-title">
-                  <a href="#">
+                  <a href="{{ route('event.single', $latestUpcoming['slug']) }}">
                     {{$latestUpcoming['title']}}
                   </a>
                 </h3>
                 <p>
-                  {{$latestUpcoming['description']}}
+                  {!! \Illuminate\Support\Str::limit($latestUpcoming['description'] ?? '', 100, '...') !!}
 
                 </p>
-                <a href="{{$latestUpcoming['link']}}" class="anchor-text"> Learn More </a>
+                <a  href="{{ route('event.single', $latestUpcoming['slug']) }}" class="anchor-text"> Learn More </a>
               </div>
             </div>
             @endif
@@ -293,14 +293,14 @@
 
               <div class="uk-width-1-2@m">
                 <div class="small__project__card">
-                  <div class="project__img hover__img"> <a href="#">
+                  <div class="project__img hover__img"> <a  href="{{ route('event.single', $event['slug']) }}">
                       <img src="{{ asset('storage/'.$event['image']) }}"
                         onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
                         class="leader-image" />
                     </a></div>
                   <div class="project__content">
                     <div class="project-description">
-                      <h3 class="project-title"> <a href="#">{{ $event['title'] }} </a></h3>
+                      <h3 class="project-title"> <a href="{{ route('event.single', $event['slug']) }}">{{ $event['title'] }} </a></h3>
                     </div>
                   </div>
                 </div>
@@ -334,14 +334,14 @@
 
           <div class="event__listing">
             <div class="small__project__card">
-              <div class="project__img hover__img"> <a href="{{  $past['link']?? '' }}">
+              <div class="project__img hover__img"> <a href="{{ route('event.single', $past['slug']) }}">
                   <img src="{{ asset('storage/'.$past['image']) }}"
                     onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
                     class="leader-image" />
                 </a></div>
               <div class="project__content">
                 <div class="project-description">
-                  <h3 class="project-title"> <a href="{{  $past['link']?? '' }}">{{ $past['title'] ?? ''}} </a></h3>
+                  <h3 class="project-title"> <a href="{{ route('event.single', $past['slug']) }}">{{ $past['title'] ?? ''}} </a></h3>
                 </div>
               </div>
             </div>
@@ -396,7 +396,7 @@
 
           <li>
             <div class="project-card">
-              <a href="#">
+              <a href="{{ route('news.single', $news['slug']) }}">
                 <span class="slug">{{ \Carbon\Carbon::parse($news['date'])->format('d M, Y') }}</span>
                 <img src="{{ asset('storage/'.$news['image']) }}"
                   onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
@@ -404,14 +404,14 @@
               </a>
               <div class="project-description">
                 <h3 class="project-title">
-                  <a href="{{ $news['read_more_link'] ?? ''}}">
+                  <a href="{{ route('news.single', $news['slug']) }}">
                     {{ $news['title'] ?? ''}}
                   </a>
                 </h3>
                 <p>
-                  {{ $news['excerpt'] ?? ''}}
+                  {!! \Illuminate\Support\Str::limit($news['excerpt'] ?? '', 100, '...') !!}
                 </p>
-                <a href="{{ $news['read_more_link'] ?? ''}}" class="anchor-text"> Learn More </a>
+                <a href="{{ route('news.single', $news['slug']) }}" class="anchor-text"> Learn More </a>
               </div>
             </div>
           </li>

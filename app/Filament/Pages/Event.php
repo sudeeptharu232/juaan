@@ -76,22 +76,36 @@ class Event extends Page implements Forms\Contracts\HasForms
                                 FileUpload::make('image')
                                     ->image()
                                     ->directory('events/images')
-                                    ->maxSize(2048)
-                                    ->required(),
+                                    ->maxSize(2048),
 
                                 TextInput::make('title')
                                     ->label('Event Title')
                                     ->required(),
+                                     TextInput::make('slug')
+    ->required()
+    ->unique()
+    ->rules(['regex:/^[^\s]*$/'])
+    ->validationMessages([
+        'regex' => 'The slug cannot contain spaces.',
+    ]),
 
-                                Textarea::make('description')
+                                RichEditor::make('description')
                                     ->label('Description')
-                                    ->rows(4)
-                                    ->required(),
-
-                                TextInput::make('link')
-                                    ->label('Learn More Link')
-                                    ->url()
-                                    ->nullable(),
+                                    ->toolbarButtons([
+                                        'bold',
+                                        'italic',
+                                        'underline',
+                                        'bulletList',
+                                        'orderedList',
+                                        'link',
+                                        'blockquote',
+                                        'h1',
+                                        'h2',
+                                        'h3',
+                                        'h4',
+                                    ])->default('')
+                                    ->columnSpanFull(),
+                               
                                 // Add Date and Time
                                 DatePicker::make('date')
                                     ->label('Event Date')

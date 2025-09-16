@@ -30,7 +30,7 @@
 
             <div class="uk-width-1-3@m">
                 <div class="project-card">
-                    <a href="#">
+                    <a href="news/{{ $publication['slug'] }}">
                         {{-- <span class="slug">{{ $publication['slug'] ?? ''}}</span> --}}
                         <img src="{{ asset('storage/'.$publication['image']) }}"
                             onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
@@ -38,14 +38,14 @@
                     </a>
                     <div class="project-description">
                         <h3 class="project-title">
-                            <a href="#">
+                            <a href="news/{{ $publication['slug'] }}">
                                 {{$publication['title'] ?? ''}}
                             </a>
                         </h3>
                         <p>
-                            {{$publication['excerpt'] ?? ''}}
+                            {!! \Illuminate\Support\Str::limit($publication['excerpt'] ?? '', 100, '...') !!}
                         </p>
-                        <a href="#" class="anchor-text"> Learn More </a>
+                        <a href="news/{{ $publication['slug'] }}" class="anchor-text"> Learn More </a>
                     </div>
                 </div>
             </div>

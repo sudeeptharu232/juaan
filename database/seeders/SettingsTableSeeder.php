@@ -348,6 +348,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/capacity-building',
                             'slug'             => 'Current Project',
                             'project_category' => 'Governance',
+                            'slugs'          => 'gov109'
+
                         ],
                         [
                             'image'            => 'publications/images/pub2.jpg',
@@ -356,6 +358,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/social-inclusion',
                             'slug'             => 'Past Project',
                             'project_category' => 'Governance',
+                            'slugs'          => 'gov1'
+
                         ],
                         [
                             'image'            => 'publications/images/pub3.jpg',
@@ -364,6 +368,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/community-resilience',
                             'slug'             => 'Current Project',
                             'project_category' => 'Governance',
+                            'slugs'          => 'gov109'
+
                         ],
                         [
                             'image'            => 'publications/images/pub1.jpg',
@@ -372,6 +378,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/capacity-building',
                             'slug'             => 'Current Project',
                             'project_category' => 'Human Resource Development',
+                            'slugs'          => 'gov444441'
+
                         ],
                         [
                             'image'            => 'publications/images/pub2.jpg',
@@ -380,6 +388,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/social-inclusion',
                             'slug'             => 'Past Project',
                             'project_category' => 'Social Sector',
+                            'slugs'          => 'gov100o'
+
                         ],
                         [
                             'image'            => 'publications/images/pub3.jpg',
@@ -388,6 +398,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/community-resilience',
                             'slug'             => 'Current Project',
                             'project_category' => 'Others',
+                            'slugs'          => 'gov1567333'
+
                         ],
                         [
                             'image'            => 'publications/images/pub2.jpg',
@@ -396,6 +408,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/social-inclusion',
                             'slug'             => 'Past Project',
                             'project_category' => 'Social Sector',
+                            'slugs'          => 'gov1980980'
+
                         ],
                         [
                             'image'            => 'publications/images/pub3.jpg',
@@ -404,6 +418,8 @@ class SettingsTableSeeder extends Seeder
                             'link'             => '/publications/community-resilience',
                             'slug'             => 'Current Project',
                             'project_category' => 'Others',
+                            'slugs'          => 'gov178783333'
+
                         ],
                     ],
                 ], JSON_PRETTY_PRINT),
@@ -423,6 +439,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/capacity-building',
                             'date'        => '2025-09-25',
                             'time'        => '10:00',
+                            'slug'          => 'gov18'
+
                         ],
                         [
                             'image'       => 'events/images/event2.jpg',
@@ -431,6 +449,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/governance-forum',
                             'date'        => '2025-11-05',
                             'time'        => '14:30',
+                            'slug'          => 'gov98'
+
                         ],
                         [
                             'image'       => 'events/images/event3.jpg',
@@ -439,6 +459,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/community-engagement',
                             'date'        => '2026-01-15',
                             'time'        => '09:00',
+                            'slug'          => 'gov188'
+
                         ],
                         [
                             'image'       => 'events/images/event3.jpg',
@@ -447,6 +469,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/community-engagement',
                             'date'        => '2024-01-15',
                             'time'        => '09:00',
+                            'slug'          => 'gov091'
+
                         ],
                         [
                             'image'       => 'events/images/event3.jpg',
@@ -455,6 +479,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/community-engagement',
                             'date'        => '2024-01-15',
                             'time'        => '09:00',
+                            'slug'          => 'gov551'
+
                         ],
                         [
                             'image'       => 'events/images/event3.jpg',
@@ -463,6 +489,8 @@ class SettingsTableSeeder extends Seeder
                             'link'        => '/events/community-engagement',
                             'date'        => '2024-01-15',
                             'time'        => '09:00',
+                            'slug'          => 'gov10000'
+
                         ],
                       
                     ],
@@ -484,6 +512,7 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'blue',
                             'read_more_link'=> '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
+                            'slug'          => 'gov1'
                         ],
                         [
                             'category'      => 'Social Inclusion',
@@ -493,6 +522,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'green',
                             'read_more_link'=> '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
+                            'slug'          => 'gov2'
+
                         ],
                         [
                             'category'      => 'Community Development',
@@ -502,6 +533,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'red',
                             'read_more_link'=> '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
+                            'slug'          => 'gov3'
+
                         ],
                         [
                             'category'      => 'Governance',
@@ -511,6 +544,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'blue',
                             'read_more_link'=> '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
+                            'slug'          => 'gov4'
+
                         ],
                         [
                             'category'      => 'Social Inclusion',
@@ -520,6 +555,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'green',
                             'read_more_link'=> '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
+                            'slug'          => 'gov6'
+
                         ],
                         [
                             'category'      => 'Community Development',
@@ -529,6 +566,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'red',
                             'read_more_link'=> '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
+                            'slug'          => 'gov7'
+
                         ],
                         [
                             'category'      => 'Governance',
@@ -538,6 +577,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'blue',
                             'read_more_link'=> '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
+                            'slug'          => 'gov8'
+
                         ],
                         [
                             'category'      => 'Social Inclusion',
@@ -547,6 +588,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'green',
                             'read_more_link'=> '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
+                            'slug'          => 'gov19'
+
                         ],
                         [
                             'category'      => 'Community Development',
@@ -556,6 +599,8 @@ class SettingsTableSeeder extends Seeder
                             'color'         => 'red',
                             'read_more_link'=> '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
+                            'slug'          => 'gov167'
+
                         ],
                     ],
 

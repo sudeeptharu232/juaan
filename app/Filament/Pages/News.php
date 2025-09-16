@@ -16,6 +16,8 @@ use Filament\Actions;
 use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\DatePicker;
+use Filament\Forms\Components\RichEditor;
+
 
 
 
@@ -63,7 +65,30 @@ class News extends Page implements Forms\Contracts\HasForms
                             ->schema([
                                 TextInput::make('category')->required(),
                                 TextInput::make('title')->required(),
-                                Textarea::make('excerpt')->required(),
+                                TextInput::make('slug')
+    ->required()
+    ->unique()
+    ->rules(['regex:/^[^\s]*$/'])
+    ->validationMessages([
+        'regex' => 'The slug cannot contain spaces.',
+    ]),
+
+                                RichEditor::make('excerpt')
+                                    ->label('Excerpt')
+                                    ->toolbarButtons([
+                                        'bold',
+                                        'italic',
+                                        'underline',
+                                        'bulletList',
+                                        'orderedList',
+                                        'link',
+                                        'blockquote',
+                                        'h1',
+                                        'h2',
+                                        'h3',
+                                        'h4',
+                                    ])->default('')
+                                    ->columnSpanFull(),
                                 DatePicker::make('date')
                                     ->required()
                                     ->displayFormat('F d, Y'),

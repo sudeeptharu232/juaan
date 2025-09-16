@@ -27,21 +27,21 @@
                 <div class="uk-width-1-3@m">
                     <div class="big__event__listing">
                         <div class="project-card">
-                            <a href="#">
+                            <a href="event/{{ $event['slug'] }}">
                                 <img src="{{ asset('storage/'.$event['image']) }}"
                                     onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
                                     alt="cigp" class="leader-image" />
                             </a>
                             <div class="project-description">
                                 <h3 class="project-title">
-                                    <a href="#">
+                                    <a href="event/{{ $event['slug'] }}">
                                         {{ $event['title'] }}
                                     </a>
                                 </h3>
                                 <p>
-                                    {{ $event['description'] }}
+                                    {!! \Illuminate\Support\Str::limit($event['description'] ?? '', 100, '...') !!}
                                 </p>
-                                <a href="#" class="anchor-text"> Learn More </a>
+                                <a href="event/{{ $event['slug'] }}" class="anchor-text"> Learn More </a>
                             </div>
                         </div>
                     </div>

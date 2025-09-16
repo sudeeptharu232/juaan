@@ -83,10 +83,30 @@ class Publication extends Page implements Forms\Contracts\HasForms
                                 TextInput::make('title')
                                     ->label('Publication Title')
                                     ->required(),
+                                     TextInput::make('slugs')
+    ->required()
+    ->unique()
+    ->rules(['regex:/^[^\s]*$/'])
+    ->validationMessages([
+        'regex' => 'The slug cannot contain spaces.',
+    ]),
 
-                                Textarea::make('description')
+                                RichEditor::make('description')
                                     ->label('Description')
-                                    ->rows(4),
+                                    ->toolbarButtons([
+                                        'bold',
+                                        'italic',
+                                        'underline',
+                                        'bulletList',
+                                        'orderedList',
+                                        'link',
+                                        'blockquote',
+                                        'h1',
+                                        'h2',
+                                        'h3',
+                                        'h4',
+                                    ])->default('')
+                                    ->columnSpanFull(),
 
                                 TextInput::make('link')
                                     ->label('Learn More Link')
