@@ -169,7 +169,7 @@ class SettingsTableSeeder extends Seeder
                         ['label' => 'Home', 'url' => '/'],
                         ['label' => 'About Us', 'url' => '/about'],
                         ['label' => 'News & Updates', 'url' => '/news'],
-                        ['label' => 'Executive Members', 'url' => '/'],
+                        // ['label' => 'Executive Members', 'url' => '/'],
                         ['label' => 'Contact', 'url' => '/contact'],
                     ],
                 ]),
