@@ -105,7 +105,7 @@ Route::get('/news', function (Request $request) {
     );
     
     $allArticles = $newsData['articles'] ?? [];
-    $perPage = 9; // Number of news articles per page
+    $perPage = 6; // Number of news articles per page
     $currentPage = $request->get('page', 1);
     $offset = ($currentPage - 1) * $perPage;
     
@@ -140,11 +140,36 @@ Route::get('/contact', function () {
     // dd($contact);
     return view('filament.pages.contact', compact('contact'));
 });
-Route::get('/publication', function () {
-    $publications = json_decode(
+Route::get('/publication', function (Request $request) {
+    $publicationsData = json_decode(
         Setting::where('key', 'publications')->value('value'),
         true
     );
-    // dd($publications);
-    return view('filament.pages.publication', compact('publications'));
+    
+    $allPublications = $publicationsData['publications'] ?? [];
+    $perPage = 6; // Number of publications per page
+    $currentPage = $request->get('page', 1);
+    $offset = ($currentPage - 1) * $perPage;
+    
+    // Get publications for current page
+    $publications = array_slice($allPublications, $offset, $perPage);
+    
+    // Calculate pagination data
+    $totalPublications = count($allPublications);
+    $totalPages = ceil($totalPublications / $perPage);
+    
+    $pagination = [
+        'current_page' => $currentPage,
+        'total_pages' => $totalPages,
+        'per_page' => $perPage,
+        'total' => $totalPublications,
+        'has_prev' => $currentPage > 1,
+        'has_next' => $currentPage < $totalPages,
+        'prev_page' => $currentPage > 1 ? $currentPage - 1 : null,
+        'next_page' => $currentPage < $totalPages ? $currentPage + 1 : null,
+    ];
+    
+    $publicationsData['publications'] = $publications;
+    
+    return view('filament.pages.publication', compact('publicationsData', 'pagination'));
 });

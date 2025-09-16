@@ -3280,3 +3280,128 @@ textarea:focus {
     color: #126c94;
   }
 }
+
+
+/* pagination */
+    .pagination-wrapper {
+        margin: 40px 0;
+    }
+
+    .custom-pagination {
+        display: inline-block;
+    }
+
+    .pagination-list {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        gap: 8px;
+    }
+
+    .pagination-item {
+        margin: 0;
+    }
+
+    .pagination-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 15px;
+        margin: 0 2px;
+        background: #fff;
+        border: 2px solid #e5e5e5;
+        border-radius: 6px;
+        color: #333;
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        min-width: 44px;
+        justify-content: center;
+    }
+
+    .pagination-link:hover {
+        background: #f8f9fa;
+        border-color: #007bff;
+        color: #007bff;
+        text-decoration: none;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0,123,255,0.15);
+    }
+
+    .pagination-link.pagination-current {
+        background: #007bff;
+        border-color: #007bff;
+        color: white;
+        cursor: default;
+        font-weight: 600;
+        box-shadow: 0 2px 4px rgba(0,123,255,0.2);
+    }
+
+    .pagination-prev,
+    .pagination-next {
+        padding: 10px 20px;
+        font-weight: 600;
+        gap: 8px;
+    }
+
+    .pagination-prev:hover,
+    .pagination-next:hover {
+        background: #007bff;
+        color: white;
+    }
+
+    .pagination-ellipsis {
+        padding: 10px 8px;
+        color: #6c757d;
+        font-weight: 500;
+    }
+
+    .pagination-info {
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .pagination-list {
+            gap: 4px;
+        }
+        
+        .pagination-link {
+            padding: 8px 12px;
+            font-size: 13px;
+            min-width: 36px;
+        }
+        
+        .pagination-prev,
+        .pagination-next {
+            padding: 8px 16px;
+        }
+        
+        .pagination-prev span,
+        .pagination-next span {
+            display: none;
+        }
+    }
+
+    /* Dark theme support */
+    @media (prefers-color-scheme: dark) {
+        .pagination-link {
+            background: #2d3748;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        .pagination-link:hover {
+            background: #4a5568;
+            border-color: #63b3ed;
+            color: #63b3ed;
+        }
+        
+        .pagination-info {
+            color: #a0aec0;
+        }
+    }

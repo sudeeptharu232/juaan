@@ -422,7 +422,7 @@
         </ul>
       </div>
       <div class="load-more">
-        <a href="/event" class="btn btn-primary"> View All Events </a>
+        <a href="/events" class="btn btn-primary"> View All Events </a>
       </div>
     </div>
   </section>
