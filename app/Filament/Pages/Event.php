@@ -81,13 +81,13 @@ class Event extends Page implements Forms\Contracts\HasForms
                                 TextInput::make('title')
                                     ->label('Event Title')
                                     ->required(),
-                                     TextInput::make('slug')
-    ->required()
-    ->unique()
-    ->rules(['regex:/^[^\s]*$/'])
-    ->validationMessages([
-        'regex' => 'The slug cannot contain spaces.',
-    ]),
+                                TextInput::make('slug')
+                                    ->required()
+                                    ->unique()
+                                    ->rules(['regex:/^[^\s]*$/'])
+                                    ->validationMessages([
+                                        'regex' => 'The slug cannot contain spaces.',
+                                    ]),
 
                                 RichEditor::make('description')
                                     ->label('Description')
@@ -105,7 +105,7 @@ class Event extends Page implements Forms\Contracts\HasForms
                                         'h4',
                                     ])->default('')
                                     ->columnSpanFull(),
-                               
+
                                 // Add Date and Time
                                 DatePicker::make('date')
                                     ->label('Event Date')

@@ -133,7 +133,6 @@ class AboutUs extends Page implements Forms\Contracts\HasForms
 
                                 TextInput::make('about_link')
                                     ->label('Learn More Link')
-                                    ->url()
                                     ->default('#')
                                     ->nullable(),
                             ])

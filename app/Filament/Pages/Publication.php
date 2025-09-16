@@ -83,13 +83,13 @@ class Publication extends Page implements Forms\Contracts\HasForms
                                 TextInput::make('title')
                                     ->label('Publication Title')
                                     ->required(),
-                                     TextInput::make('slugs')
-    ->required()
-    ->unique()
-    ->rules(['regex:/^[^\s]*$/'])
-    ->validationMessages([
-        'regex' => 'The slug cannot contain spaces.',
-    ]),
+                                TextInput::make('slugs')
+                                    ->required()
+                                    ->unique()
+                                    ->rules(['regex:/^[^\s]*$/'])
+                                    ->validationMessages([
+                                        'regex' => 'The slug cannot contain spaces.',
+                                    ]),
 
                                 RichEditor::make('description')
                                     ->label('Description')
@@ -110,7 +110,7 @@ class Publication extends Page implements Forms\Contracts\HasForms
 
                                 TextInput::make('link')
                                     ->label('Learn More Link')
-                                    ->url()
+                                    // ->url()
                                     ->nullable(),
                                 Select::make('slug')
                                     ->label('Project Type')

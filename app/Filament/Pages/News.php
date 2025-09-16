@@ -66,12 +66,12 @@ class News extends Page implements Forms\Contracts\HasForms
                                 TextInput::make('category')->required(),
                                 TextInput::make('title')->required(),
                                 TextInput::make('slug')
-    ->required()
-    ->unique()
-    ->rules(['regex:/^[^\s]*$/'])
-    ->validationMessages([
-        'regex' => 'The slug cannot contain spaces.',
-    ]),
+                                    ->required()
+                                    ->unique()
+                                    ->rules(['regex:/^[^\s]*$/'])
+                                    ->validationMessages([
+                                        'regex' => 'The slug cannot contain spaces.',
+                                    ]),
 
                                 RichEditor::make('excerpt')
                                     ->label('Excerpt')
