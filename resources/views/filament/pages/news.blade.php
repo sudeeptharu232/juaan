@@ -1,143 +1,139 @@
 @extends('home')
 @section('content')
 
-<main id="primary" class="site-main">
-  <section class="banner">
-    <li class="slides__item">
-      <img src="{{ asset('storage/'.($newsData['banner_image'] ?? 'fallback.png')) }}"
-        onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp" class="leader-image" />
-      <div class="slides__item--content">
-        <div class="uk-container">
+<main class="about-us-main">
 
-          <h1 class="slides-title">{{ $newsData['banner_title'] ?? '' }}</h1>
-        </div>
-      </div>
-    </li>
-  </section>
-  <!-- Project Block -->
-  <section class="uk-section section-projects">
-     <div class="uk-container">
-        <div class="main-title-wrap">
-            <div class="uk-flex uk-flex-middle">
-                <div>
-                    <h2 class="main-title">{{ $newsData['banner_title'] ?? ''}}</h2>
-                </div>
-            </div>
-        </div>
-        <div class="uk-grid uk-grid-medium" data-uk-grid>
-            @if(!empty($newsData['articles']))
-            @foreach ($newsData['articles'] as $publication)
+    <section class="recent-news-section">
 
-            <div class="uk-width-1-3@m">
-                <div class="project-card">
-                    <a href="news/{{ $publication['slug'] }}">
-                        {{-- <span class="slug">{{ $publication['slug'] ?? ''}}</span> --}}
-                        <img src="{{ asset('storage/'.$publication['image']) }}"
-                            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                            class="leader-image" />
-                    </a>
-                    <div class="project-description">
-                        <h3 class="project-title">
-                            <a href="news/{{ $publication['slug'] }}">
-                                {{$publication['title'] ?? ''}}
+        <div class="container">
+
+            <!-- Section Header -->
+            <header class="section-header">
+                <h2 class="section-title">{{ $newsData['banner_title'] }}</h2>
+                <div class="section-divider"></div>
+            </header>
+
+            <!-- News Grid -->
+            <div class="news-grid" id="newsGrid">
+
+                <!-- News articles will be dynamically loaded here -->
+                @if(!empty($latestNews))
+                @foreach($latestNews as $article)
+                <div class="news-card" data-news-id="1">
+                    <div class="news-image-container">
+                        <img src="{{ asset('storage/'.$article['image']) }}" alt="JUAAN Seminar 2024"
+                            class="news-image">
+                        @if($article['date'])
+
+                        <div class="news-date-badge">{{ \Carbon\Carbon::parse($article['date'])->format('F d, Y') }}
+                        </div>
+                        @endif
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">{{ $article['title'] }}</h3>
+                        <p class="news-description">{{ \Illuminate\Support\Str::limit(strip_tags($article['excerpt']), 100, '...') }}</p>
+                        <div class="news-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>
+                                    @if(!empty($article['from_time']))
+                                    {{ \Carbon\Carbon::createFromFormat('H:i', $article['from_time'])->format('g:i A')
+                                    }}
+                                    @endif
+
+                                    @if(!empty($article['to_time']))
+                                    - {{ \Carbon\Carbon::createFromFormat('H:i', $article['to_time'])->format('g:i A')
+                                    }}
+                                    @endif
+                                </span>
+                            </div>
+
+                            @if(!empty($article['location']))
+
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>{{ $article['location'] }}</span>
+                            </div>
+                            @endif
+
+                        </div>
+                        <div class="news-footer">
+                            <a href="{{ route('news.single', ['slug' => $article['slug']]) }}" class="read-more-btn">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
                             </a>
-                        </h3>
-                        <p>
-                            {!! \Illuminate\Support\Str::limit($publication['excerpt'] ?? '', 100, '...') !!}
-                        </p>
-                        <a href="news/{{ $publication['slug'] }}" class="anchor-text"> Learn More </a>
+                        </div>
                     </div>
                 </div>
+                @endforeach
+                @endif
+                {{-- <div class="news-card" data-news-id="2">
+                    <div class="news-image-container">
+                        <img src="/images/juaan.jpg"
+                            alt="जापान अध्ययन गर्न जाने नेपाली विद्यार्थी बढिरहेकोमा सञ्चार मन्त्री शर्माद्वारा खुसी व्यक्त"
+                            class="news-image">
+                        <div class="news-date-badge"></div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">जापान अध्ययन गर्न जाने नेपाली विद्यार्थी बढिरहेकोमा सञ्चार मन्त्री
+                            शर्माद्वारा खुसी व्यक्त</h3>
+                        <p class="news-description"></p>
+                        <div class="news-meta">
+
+
+                        </div>
+                        <div class="news-footer">
+                            <a href="single-news.php?id=2" class="read-more-btn">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div> --}}
+                {{-- <div class="news-card" data-news-id="3">
+                    <div class="news-image-container">
+                        <img src="https://images.unsplash.com/photo-1480796927426-f609979314bd?w=400&amp;h=250&amp;fit=crop"
+                            alt="Dialogue Series on Reiwa Era: Japan's Foreign Policy and Nepal-Japan Relations"
+                            class="news-image">
+                        <div class="news-date-badge">May 24, 2019</div>
+                    </div>
+                    <div class="news-content">
+                        <h3 class="news-title">Dialogue Series on Reiwa Era: Japan's Foreign Policy and Nepal-Japan
+                            Relations</h3>
+                        <p class="news-description">A comprehensive dialogue series exploring Japan's foreign policy in
+                            the Reiwa era and its implications for Nepal-Japan bilateral relations</p>
+                        <div class="news-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>2:00 PM - 5:00 PM</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>Kathmandu Hotel, Nepal</span>
+                            </div>
+                        </div>
+                        <div class="news-footer">
+                            <a href="single-news.php?id=3" class="read-more-btn">
+                                <span>Read More</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div> --}}
+
             </div>
-            @endforeach
-            @endif
+
+            <!-- Load More Button -->
+            <div class="load-more-section">
+                <button class="load-more-btn" id="loadMoreBtn">
+                    <i class="fas fa-plus-circle"></i>
+                    Load More News
+                </button>
+            </div>
+
         </div>
+    </section>
 
-         {{-- Custom Styled Pagination --}}
-            @if($pagination['total_pages'] > 1)
-            <div class="pagination-wrapper uk-margin-large-top uk-text-center">
-                <nav class="custom-pagination">
-                    <ul class="pagination-list">
-                        {{-- Previous Button --}}
-                        @if($pagination['has_prev'])
-                            <li class="pagination-item">
-                                <a href="{{ request()->fullUrlWithQuery(['page' => $pagination['prev_page']]) }}" 
-                                   class="pagination-link pagination-prev">
-                                    <span uk-icon="icon: chevron-left; ratio: 0.8"></span>
-                                    Previous
-                                </a>
-                            </li>
-                        @endif
-
-                        {{-- Page Numbers --}}
-                        @php
-                            $start = max(1, $pagination['current_page'] - 2);
-                            $end = min($pagination['total_pages'], $pagination['current_page'] + 2);
-                        @endphp
-
-                        @if($start > 1)
-                            <li class="pagination-item">
-                                <a href="{{ request()->fullUrlWithQuery(['page' => 1]) }}" class="pagination-link">1</a>
-                            </li>
-                            @if($start > 2)
-                                <li class="pagination-item">
-                                    <span class="pagination-ellipsis">...</span>
-                                </li>
-                            @endif
-                        @endif
-
-                        @for($i = $start; $i <= $end; $i++)
-                            <li class="pagination-item">
-                                @if($i == $pagination['current_page'])
-                                    <span class="pagination-link pagination-current">{{ $i }}</span>
-                                @else
-                                    <a href="{{ request()->fullUrlWithQuery(['page' => $i]) }}" class="pagination-link">{{ $i }}</a>
-                                @endif
-                            </li>
-                        @endfor
-
-                        @if($end < $pagination['total_pages'])
-                            @if($end < $pagination['total_pages'] - 1)
-                                <li class="pagination-item">
-                                    <span class="pagination-ellipsis">...</span>
-                                </li>
-                            @endif
-                            <li class="pagination-item">
-                                <a href="{{ request()->fullUrlWithQuery(['page' => $pagination['total_pages']]) }}" class="pagination-link">{{ $pagination['total_pages'] }}</a>
-                            </li>
-                        @endif
-
-                        {{-- Next Button --}}
-                        @if($pagination['has_next'])
-                            <li class="pagination-item">
-                                <a href="{{ request()->fullUrlWithQuery(['page' => $pagination['next_page']]) }}" 
-                                   class="pagination-link pagination-next">
-                                    Next
-                                    <span uk-icon="icon: chevron-right; ratio: 0.8"></span>
-                                </a>
-                            </li>
-                        @endif
-                    </ul>
-                </nav>
-
-                {{-- Pagination Info --}}
-                <div class="pagination-info uk-margin-top">
-                    <p class="uk-text-muted uk-text-small">
-                        Showing {{ (($pagination['current_page'] - 1) * $pagination['per_page']) + 1 }} 
-                        to {{ min($pagination['current_page'] * $pagination['per_page'], $pagination['total']) }} 
-                        of {{ $pagination['total'] }} events
-                    </p>
-                </div>
-            </div>
-            @endif
-    </div>
-  </section>
-  <!-- Project Block -->
-
-
-
-
-  <!-- partners block -->
 </main>
 
 @endsection

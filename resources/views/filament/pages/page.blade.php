@@ -2,434 +2,178 @@
 @section( 'content')
 <!-- Hero Section -->
 
-<main id="primary" class="site-main">
-  <section class="banner">
-    <div class="flexslider">
-      <ul class="slides">
-        @php
-        // dd($homepage_banners);
-        @endphp
-        @if(!empty($homepage_banners['homepage_banners']))
-        @foreach ($homepage_banners['homepage_banners'] as $banner)
-        <li class="slides__item">
-
-
-
-          <img src="{{ asset('storage/'.($banner['banner_image']??'fallback.png')) }}"
-            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-            style="width: 100%; height: 500px; object-fit: cover;" />
-
-          <div class="slides__item--content">
-            <div class="uk-container">
-
-              <h3 class="slides-title">{{ $banner['title'] }}</h3>
-            </div>
-          </div>
-        </li>
-        @endforeach
-        @endif
-
-      </ul>
-    </div>
-
-
-    <!-- Stat Block -->
-  </section>
-
-  <!-- About Block -->
-  <section class="section-about uk-section uk-animation-fade uk-animation-fast">
-    <div class="uk-container uk-position-relative">
-      <div class="uk-grid uk-grid-large" uk-grid>
-        <div class="uk-width-1-2@m">
-          <div class="about-title-container"
-            style="display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; margin-top: 30px;">
-            <h1 class="about-title">
-              {{ $about['about_title'] ?? '' }}
-            </h1>
-            <p>
-              {{$about['about_description'] ?? ''}}
-            </p>
-            <a href="{{$about['about_link'] ?? ''}}" class="anchor-text"> Learn More </a>
-          </div>
-        </div>
-        <div class="uk-width-1-2@m">
-          <div class="about-img uk-position-relative">
-            <img src="{{ asset('storage/'.($about['about_image'] ?? 'fallback.png')) }}"
-              onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-              class="leader-image" />
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- About Block -->
-
-  <!-- Services Block -->
-  <section class="services__section uk-section">
-    <div class="uk-container">
-      <div class="main-title-wrap uk-text-center">
-        <h2 class="main-title">Thematic Areas of Professionals Services</h2>
-      </div>
-
-
-      <div class="uk-grid uk-grid-medium uk-flex-center" data-uk-grid
-        data-uk-height-match="target: div > .services__wrapper">
-        @if(!empty($about['services']))
-        @foreach ($about['services'] as $service)
-        <div class="uk-width-1-3@m">
-          <div class="services__wrapper">
-            <a href="/about">
-
-              <div class="service__img">
-                <img src="{{ asset('storage/'.$service['image']) }}"
-                  onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                  class="leader-image" />
-              </div>
-              <div class="services__content">
-                <h3>{{ $service['title'] ?? ''}}</h3>
-                <p>
-                  {{$service['description'] ?? ''}}
-                </p>
-                <span class="anchor-text">Learn more</span>
-              </div>
-            </a>
-          </div>
-        </div>
-        @endforeach
-        @endif
-        {{-- <div class="uk-width-1-3@m">
-          <div class="services__wrapper">
-            <a href="#">
-
-              <div class="service__img">
-                <img src="./assets/img/finance.jpg" alt="">
-              </div>
-              <div class="services__content">
-                <h3>Public Finance and Financial Management</h3>
-                <p>
-                  Efficient public finance ensures sustainable economic growth by optimizing resource allocation and
-                  fiscal policies.
-                  Transparent budgeting, responsible expenditure, and strategic financial planning.
-                </p>
-                <span class="anchor-text">Learn more</span>
-              </div>
-            </a>
-          </div>
-        </div> --}}
-        {{-- <div class="uk-width-1-3@m">
-          <div class="services__wrapper">
-            <a href="#">
-
-              <div class="service__img">
-                <img src="./assets/img/human resource.jpeg" alt="">
-              </div>
-              <div class="services__content">
-                <h3>Human Resource Development</h3>
-                <p>
-                  Human resource development enhances skills, knowledge, and productivity, fostering a dynamic and
-                  competitive workforce.
-                  Through training, education, and leadership initiatives, organizations empower individuals for growth.
-                </p>
-                <span class="anchor-text">Learn more</span>
-              </div>
-            </a>
-          </div>
-        </div> --}}
-        {{-- <div class="uk-width-1-3@m">
-          <div class="services__wrapper">
-            <a href="#">
-
-              <div class="service__img">
-                <img src="./assets/img/socail sector.jpeg" alt="">
-              </div>
-              <div class="services__content">
-                <h3>Social Sector</h3>
-                <p>
-                  The social sector plays a vital role in community well-being through education, healthcare, and social
-                  services.
-                  Strengthening policies, fostering inclusivity, and ensuring resource accessibility drive sustainable
-                  impact.
-                </p>
-                <span class="anchor-text">Learn more</span>
-              </div>
-            </a>
-          </div>
-        </div> --}}
-        {{-- <div class="uk-width-1-3@m">
-          <div class="services__wrapper">
-            <a href="#">
-
-              <div class="service__img">
-                <img src="./assets/img/service-5.jpg" alt="">
-              </div>
-              <div class="services__content">
-                <h3>Others</h3>
-                <p>
-                  Various sectors contribute to societal progress through innovation, policy development, and strategic
-                  initiatives.
-                  Effective governance, resource management, and collaboration drive sustainable growth.
-                </p>
-                <span class="anchor-text">Learn more</span>
-              </div>
-            </a>
-          </div>
-        </div> --}}
-      </div>
-    </div>
-  </section>
-  <!-- Services Block -->
-
-  <!-- Project Block -->
-  <section class="uk-section section-projects">
-    <div class="uk-container">
-      <div class="main-title-wrap uk-text-center">
-        <h2 class="main-title">Projects and Research</h2>
-        <ul class="project__tabs" uk-switcher="connect: .project__container">
-
-          @if(!empty($projectCategory['items']))
-          @foreach ($projectCategory['items'] as $category)
-
-          <li><a href="#">{{ $category['title'] }}</a></li>
-          @endforeach
-
-          @endif
-
-        </ul>
-      </div>
-
-      <div class="uk-switcher project__container">
-        @if(!empty($projectCategory['items']))
-        @foreach ($projectCategory['items'] as $category)
-        <div>
-          <div class="uk-grid uk-grid-medium" data-uk-grid>
-            @php
-            // Filter publications for this category
-            $categoryPublications = collect($publications['publications'] ?? [])
-            ->filter(fn($pub) => ($pub['project_category'] ?? '') === $category['title']);
-            @endphp
-
-            @foreach($categoryPublications->take(3) as $pub)
-            <div class="uk-width-1-3@m">
-              <div class="project-card">
-                <a href="{{ route('publication.single', $pub['slugs']) }}">
-                  <span class="slug">{{ ucfirst($pub['slug'] ?? '') }}</span>
-                  <img src="{{ asset('storage/'.$pub['image']) }}"
-                    onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';"
-                    alt="{{ $pub['title'] ?? '' }}" class="leader-image" />
-                </a>
-                <div class="project-description">
-                  <h3 class="project-title">
-                    <a href="{{ route('publication.single', $pub['slugs']) }}">{{ $pub['title'] ?? '' }}</a>
-                  </h3>
-                  <p>{!! \Illuminate\Support\Str::limit($pub['description'] ?? '', 100, '...') !!}</p>
-                  @if(!empty($pub['link']))
-                  <a href="{{ route('publication.single', $pub['slugs']) }}" class="anchor-text">Learn More</a>
-                  @endif
+<div class="hero-slider-rounded-container">
+    <section class="hero-slider">
+        <div class="slider-container">
+            @if(!empty($homepage_banners))
+                @foreach ($homepage_banners as $banner)
+                     <div class="slide">
+                <img src="{{ asset('storage/'.$banner['image']) }}" alt="JUAAN Members Group Photo"
+                    class="hero-image">
+                <div class="slide-content">
+                    <h2>{{ $banner['title'] }}</h2>
+                    <p>{{ $banner['description'] }}
+                    </p>
                 </div>
-              </div>
             </div>
+                @endforeach
+            @endif
+           
+           
+        </div>
+        <div class="slider-controls">
+            <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="slider-dots">
+            <span class="dot active" data-slide="0"></span>
+            <span class="dot" data-slide="1"></span>
+            <span class="dot" data-slide="2"></span>
+        </div>
+    </section>
+</div>
+
+
+
+<!-- Quick Access Section -->
+<section class="quick-access ">
+    <div class="container">
+        <h2 class="quick-access-title text-align:center">Quick Access</h2>
+        <div class="quick-access-grid">
+            <div class="access-card">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="Executive Committee">
+                <div class="card-content">
+                    <h3>Executive Committee</h3>
+                    <p>Meet our dedicated leadership team working to strengthen Japan-Nepal educational ties.</p>
+                    <a href="./pages/executive-members.php" class="btn-primary">Learn More</a>
+                </div>
+            </div>
+            <div class="access-card">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="About Us">
+                <div class="card-content">
+                    <h3>About JUAAN</h3>
+                    <p>Discover our mission, vision, and commitment to fostering academic excellence and cultural
+                        exchange.</p>
+                    <a href="./pages/about-us.php" class="btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent News -->
+<section class="recent-news">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Recent News</h2>
+            <!-- <a href="#news" class="view-all-btn">View All News</a> -->
+        </div>
+        <div class="news-grid">
+            @if(!empty($news))
+            @foreach ($news as $news)
+            <article class="news-item">
+                <img src="{{ asset('storage/'.$news['image']) }}" alt="News 3">
+                <div class="news-content">
+                    <span class="news-date">{{ \Carbon\Carbon::parse($news['date'])->format('F j, Y') }}</span>
+                    <h3>{{ $news['title'] }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($news['excerpt'], 100, '...') }}</p>
+                    <a href="#" class="read-more">Read More</a>
+                </div>
+            </article>
             @endforeach
 
 
-          </div>
-          <div class="load-more uk-text-center">
-            <a href="/publication" class="btn btn-primary"> View All </a>
-          </div>
+
+            @endif
+
         </div>
-        @endforeach
-        @endif
-      </div>
+        <div class="view-all-buttons ">
+            <a href="/pages/news.php" class="view-all-btn">View All News</a>
+        </div>
+
     </div>
-  </section>
-  <!-- Project Block -->
+</section>
 
-  <!-- Event Block -->
-  <section class="event__section uk-section">
-    <div class="uk-container">
-      <div class="main-title-wrap uk-text-center">
-        <h2 class="main-title">Workshops & Events</h2>
-      </div>
-      <div class="uk-grid uk-grid-medium" data-uk-grid>
-        <div class="uk-width-3-5@m">
-          <div class="big__event__listing">
-            <span class="event__type">Upcomming Events</span>
-
-            @php
-            // dd($upcoming);
-            if(!empty($upcoming)){
-            $latestUpcoming = $upcoming->first();
-            // dd($latestUpcoming);
-
-            $remainingUpcoming = $upcoming->skip(1);
-            }
-            // dd($remainingUpcoming);
-            @endphp
-            @if($latestUpcoming)
-
-            <div class="project-card">
-              <a href="{{ route('event.single', $latestUpcoming['slug']) }}">
-                <img src="{{ asset('storage/'.$latestUpcoming['image']) }}"
-                  onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                  class="leader-image" />
-              </a>
-              <div class="project-description">
-                <h3 class="project-title">
-                  <a href="{{ route('event.single', $latestUpcoming['slug']) }}">
-                    {{$latestUpcoming['title']}}
-                  </a>
-                </h3>
-                <p>
-                  {!! \Illuminate\Support\Str::limit($latestUpcoming['description'] ?? '', 100, '...') !!}
-
-                </p>
-                <a  href="{{ route('event.single', $latestUpcoming['slug']) }}" class="anchor-text"> Learn More </a>
-              </div>
-            </div>
-            @endif
-
-            <div class="uk-grid uk-grid-medium uk-margin-top" data-uk-grid>
-              @if(!empty($remainingUpcoming))
-              @foreach ($remainingUpcoming as $event)
-
-              <div class="uk-width-1-2@m">
-                <div class="small__project__card">
-                  <div class="project__img hover__img"> <a  href="{{ route('event.single', $event['slug']) }}">
-                      <img src="{{ asset('storage/'.$event['image']) }}"
-                        onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                        class="leader-image" />
-                    </a></div>
-                  <div class="project__content">
-                    <div class="project-description">
-                      <h3 class="project-title"> <a href="{{ route('event.single', $event['slug']) }}">{{ $event['title'] }} </a></h3>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              @endforeach
-
-
-              @endif
-              {{-- <div class="uk-width-1-2@m">
-                <div class="small__project__card">
-                  <div class="project__img hover__img"> <a href="#"> <img
-                        src="https://www.goldencommunity.org.np/wp-content/uploads/2024/09/Process-9.jpg" alt=""
-                        title=""> </a></div>
-                  <div class="project__content">
-                    <div class="project-description">
-                      <h3 class="project-title"> <a href="#"> Research Project on Children with Disabilities and Their
-                          Caregivers</a></h3>
-                    </div>
-                  </div>
-                </div>
-              </div> --}}
-            </div>
-          </div>
+<!-- Recent Events -->
+<section class="recent-events">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="home-recent-section-title">Recent Events</h2>
+            <!-- <a href="#events" class="view-all-btn">View All Events</a> -->
         </div>
-
-        <div class="uk-width-2-5@m">
-          <span class="event__type">Past Events</span>
-          @if(!empty($past))
-
-          @foreach ($past as $past)
-
-          <div class="event__listing">
-            <div class="small__project__card">
-              <div class="project__img hover__img"> <a href="{{ route('event.single', $past['slug']) }}">
-                  <img src="{{ asset('storage/'.$past['image']) }}"
-                    onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                    class="leader-image" />
-                </a></div>
-              <div class="project__content">
-                <div class="project-description">
-                  <h3 class="project-title"> <a href="{{ route('event.single', $past['slug']) }}">{{ $past['title'] ?? ''}} </a></h3>
+        <div class="events-grid">
+            {{-- <div class="event-item">
+                <div class="event-content">
+                    <h3>Cultural Exchange Program</h3>
+                    <p>Join us for an evening of cultural exchange ...</p>
+                    <span class="event-location"><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</span>
                 </div>
-              </div>
-            </div>
-            @endforeach
-            @endif
-
-            {{-- <div class="small__project__card">
-              <div class="project__img hover__img"> <a href="#"> <img
-                    src="https://www.goldencommunity.org.np/wp-content/uploads/2024/09/Process-9.jpg" alt="" title="">
-                </a></div>
-              <div class="project__content">
-                <div class="project-description">
-                  <h3 class="project-title"> <a href="#">Orientation to Stakeholders of Kaski District...</a></h3>
-                </div>
-              </div>
-            </div>
-            <div class="small__project__card">
-              <div class="project__img hover__img"> <a href="#"> <img
-                    src="https://www.goldencommunity.org.np/wp-content/uploads/2024/09/Process-9.jpg" alt="" title="">
-                </a></div>
-              <div class="project__content">
-                <div class="project-description">
-                  <h3 class="project-title"> <a href="#">Orientation to Stakeholders of Kaski District...</a></h3>
-                </div>
-              </div>
-            </div>
-            <div class="small__project__card">
-              <div class="project__img hover__img"> <a href="#"> <img
-                    src="https://www.goldencommunity.org.np/wp-content/uploads/2024/09/Process-9.jpg" alt="" title="">
-                </a></div>
-              <div class="project__content">
-                <div class="project-description">
-                  <h3 class="project-title"> <a href="#">Orientation to Stakeholders of Kaski District...</a></h3>
-                </div>
-              </div>
             </div> --}}
-          </div>
-        </div>
-      </div>
-  </section>
-  <!-- Event Block -->
-
-  <section class="events--block fx-slider uk-section uk-background-muted">
-    <div class="uk-container">
-      <div class="main-title-wrap uk-text-center">
-        <h2 class="main-title">{{ $news['banner_title'] ?? ''}}</h2>
-      </div>
-      <div class="flexslider">
-        <ul class="slides">
-          @if(!empty($news['articles']))
-          @foreach ($news['articles'] as $news)
-
-          <li>
-            <div class="project-card">
-              <a href="{{ route('news.single', $news['slug']) }}">
-                <span class="slug">{{ \Carbon\Carbon::parse($news['date'])->format('d M, Y') }}</span>
-                <img src="{{ asset('storage/'.$news['image']) }}"
-                  onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                  class="leader-image" />
-              </a>
-              <div class="project-description">
-                <h3 class="project-title">
-                  <a href="{{ route('news.single', $news['slug']) }}">
-                    {{ $news['title'] ?? ''}}
-                  </a>
-                </h3>
-                <p>
-                  {!! \Illuminate\Support\Str::limit($news['excerpt'] ?? '', 100, '...') !!}
-                </p>
-                <a href="{{ route('news.single', $news['slug']) }}" class="anchor-text"> Learn More </a>
-              </div>
+            @if(!empty($events))
+            @foreach ($events as $event)
+            <div class="event-item">
+                <div class="event-content">
+                    <h3>{{ $event['title'] }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($event['description'], 100, '...') }}</p>
+                    <span class="event-location"><i class="fas fa-map-marker-alt"></i> Lalitpur, Nepal</span>
+                </div>
             </div>
-          </li>
-          @endforeach
+            @endforeach
 
-          @endif
-         
-        </ul>
-      </div>
-      <div class="load-more">
-        <a href="/events" class="btn btn-primary"> View All Events </a>
-      </div>
+
+
+            @endif
+
+        </div>
+        <div class="view-all-buttons-home-events">
+            <a href="pages/events.php" class="view-all-btn-home-events">View All Events</a>
+        </div>
     </div>
-  </section>
-  <!-- Events Block -->
+</section>
 
 
 
-</main>
+<!-- Recently Uploaded -->
+<section class="recently-uploaded">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">Recently Uploaded</h2>
+            <!-- <a href="#gallery" class="view-all-btn">View Gallery</a> -->
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="JUAAN Members Group Photo"
+                    class="hero-image">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="JUAAN Members Group Photo"
+                    class="hero-image">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="JUAAN Members Group Photo"
+                    class="hero-image">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="{{ asset('frontend/assets/images/juaan-logo.jpg') }}" alt="JUAAN Members Group Photo"
+                    class="hero-image">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                </div>
+            </div>
+        </div>
+        <div class="view-all-buttons">
+            <a href="/pages/gallery.php" class="view-all-btn">View Gallery</a>
+        </div>
+    </div>
+</section>
 
 @endsection

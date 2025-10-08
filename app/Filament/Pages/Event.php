@@ -81,6 +81,8 @@ class Event extends Page implements Forms\Contracts\HasForms
                                 TextInput::make('title')
                                     ->label('Event Title')
                                     ->required(),
+                                TextInput::make('location')
+                                    ->label('Location'),
                                 TextInput::make('slug')
                                     ->required()
                                     ->unique()
@@ -88,6 +90,15 @@ class Event extends Page implements Forms\Contracts\HasForms
                                     ->validationMessages([
                                         'regex' => 'The slug cannot contain spaces.',
                                     ]),
+                                Select::make('status')
+                                    ->label('Status')
+                                    ->options([
+                                        'upcoming' => 'Upcoming',
+                                        'ongoing'  => 'Ongoing',
+                                        'completed' => 'Completed',
+                                    ])
+                                    ->default('upcoming'),
+
 
                                 RichEditor::make('description')
                                     ->label('Description')

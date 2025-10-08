@@ -49,7 +49,7 @@ class SettingsTableSeeder extends Seeder
 
             [
                 'key' => 'contact_email',
-                'value' => 'info.mskglobal@gmail.com'
+                'value' => 'info.juaan@gmail.com'
             ],
             // [
             //     'key' => 'linkedin',
@@ -166,11 +166,12 @@ class SettingsTableSeeder extends Seeder
                 'value' => json_encode([
                     'title' => 'Quick Links',
                     'links' => [
-                        ['label' => 'Home', 'url' => '/'],
-                        ['label' => 'About Us', 'url' => '/about'],
-                        ['label' => 'News & Updates', 'url' => '/news'],
-                        // ['label' => 'Executive Members', 'url' => '/'],
+                        ['label' => 'Announcements', 'url' => '/announcements'],
+                        ['label' => 'About Us', 'url' => '/about-us'],
+                        ['label' => 'Executive Committee 2025-2027', 'url' => '/executive-members'],
+                        ['label' => 'Members', 'url' => '/members'],
                         ['label' => 'Contact', 'url' => '/contact'],
+                        ['label' => 'Member Benefits', 'url' => '/member-benefits'],
                     ],
                 ]),
 
@@ -213,10 +214,9 @@ class SettingsTableSeeder extends Seeder
                 'value' => json_encode([
                     'title' => 'Resources',
                     'links' => [
-                        ['label' => 'Career', 'url' => '/contact'],
-                        ['label' => 'Publications', 'url' => '/publication'],
-                        ['label' => 'Events', 'url' => '/events'],
-                        ['label' => 'Newsletter', 'url' => '/contact'],
+                        ['label' => 'Embassy of Japan in Nepal', 'url' => 'https://www.np.emb-japan.go.jp/'],
+                        ['label' => 'Study in Japan', 'url' => 'https://www.studyinjapan.go.jp/ja/'],
+                       
                     ],
                 ]),
             ],
@@ -253,7 +253,64 @@ class SettingsTableSeeder extends Seeder
                     ],
                 ]),
             ],
+            [
+                'key' => 'terms_conditions',
 
+                'value' => json_encode([
+                    [
+                        'term' => 'Benefits are exclusive to active JUAAN members only',
+                    ],
+                    [
+                        'term' => 'Membership verification may be required at the time of purchase',
+                    ],
+                    [
+                        'term' => 'Discounts cannot be combined with other promotional offers',
+                    ],
+                    [
+                        'term' => 'Benefits are subject to change without prior notice',
+                    ],
+                    [
+                        'term' => 'Some restrictions may apply for certain products or services',
+                    ],
+                    [
+                        'term' => 'Contact JUAAN office for any queries regarding member benefits',
+                    ],
+                ]),
+            ],
+            [
+                'key' => 'president_message',
+
+                'value' => json_encode([
+                    'main_title'     => 'Message from the President',
+                    'greeting_title' => 'Greetings and Warm Welcome to JUAAN!',
+                    'namaste'        => 'Namaste こんにちは',
+                    'salutation'     => 'Dear Esteemed Alumni,',
+                    'body' => <<<HTML
+                <p>
+                    It is with great honor and enthusiasm that we welcome you to the 
+                    <strong>Japanese University Alumni Association of Nepal (JUAAN)</strong> 
+                    —a vibrant community uniting Nepali graduates from Japanese universities.
+                </p>
+                <p>
+                    Our time in Japan was more than just academic pursuit; it was a transformative journey 
+                    that shaped our perspectives, skills, and futures. Today, as proud alumni, we carry 
+                    forward the values of excellence, innovation, and cross-cultural understanding instilled 
+                    in us. <strong>JUAAN</strong> serves as a bridge—connecting our shared past in Japan to a future of 
+                    collective growth, collaboration, and contribution to both Nepal and Japan.
+                </p>
+                <p>
+                    We extend our deepest appreciation to the people and Government of Japan for their 
+                    unwavering support in making world-class education accessible to Nepali students. 
+                    Their generosity has empowered generations of professionals, and it is now our 
+                    privilege to pay this forward by strengthening ties between our nations.
+                </p>
+                <p>
+                    <strong>JUAAN</strong> is committed to creating opportunities for professional growth, networking, and 
+                    lifelong learning, applying our knowledge and skills to drive positive change in Nepal.
+                </p>
+            HTML,
+                ]),
+            ],
             [
                 'key' => 'about',
                 'value' => json_encode([
@@ -424,7 +481,7 @@ class SettingsTableSeeder extends Seeder
                     ],
                 ], JSON_PRETTY_PRINT),
             ],
-[
+            [
                 'key'   => 'events',
                 'value' => json_encode([
                     'banner_title' => 'Workshops & Events',
@@ -492,7 +549,7 @@ class SettingsTableSeeder extends Seeder
                             'slug'          => 'gov10000'
 
                         ],
-                      
+
                     ],
                 ], JSON_PRETTY_PRINT),
             ],
@@ -510,7 +567,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'The workshop brought together officials from across the country to discuss best practices in federal governance.',
                             'date'          => '2025-09-10',
                             'color'         => 'blue',
-                            'read_more_link'=> '/news/federal-governance-workshop',
+                            'read_more_link' => '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
                             'slug'          => 'gov1'
                         ],
@@ -520,7 +577,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'A new research report highlights the importance of inclusive policies and practices in Nepal’s public sector.',
                             'date'          => '2025-08-20',
                             'color'         => 'green',
-                            'read_more_link'=> '/news/inclusive-governance-report',
+                            'read_more_link' => '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
                             'slug'          => 'gov2'
 
@@ -531,7 +588,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'Local communities participated in interactive sessions to enhance engagement and governance practices.',
                             'date'          => '2025-07-15',
                             'color'         => 'red',
-                            'read_more_link'=> '/news/community-engagement-seminar',
+                            'read_more_link' => '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
                             'slug'          => 'gov3'
 
@@ -542,7 +599,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'The workshop brought together officials from across the country to discuss best practices in federal governance.',
                             'date'          => '2025-09-10',
                             'color'         => 'blue',
-                            'read_more_link'=> '/news/federal-governance-workshop',
+                            'read_more_link' => '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
                             'slug'          => 'gov4'
 
@@ -553,7 +610,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'A new research report highlights the importance of inclusive policies and practices in Nepal’s public sector.',
                             'date'          => '2025-08-20',
                             'color'         => 'green',
-                            'read_more_link'=> '/news/inclusive-governance-report',
+                            'read_more_link' => '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
                             'slug'          => 'gov6'
 
@@ -564,7 +621,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'Local communities participated in interactive sessions to enhance engagement and governance practices.',
                             'date'          => '2025-07-15',
                             'color'         => 'red',
-                            'read_more_link'=> '/news/community-engagement-seminar',
+                            'read_more_link' => '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
                             'slug'          => 'gov7'
 
@@ -575,7 +632,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'The workshop brought together officials from across the country to discuss best practices in federal governance.',
                             'date'          => '2025-09-10',
                             'color'         => 'blue',
-                            'read_more_link'=> '/news/federal-governance-workshop',
+                            'read_more_link' => '/news/federal-governance-workshop',
                             'image'         => 'news/article1.jpg',
                             'slug'          => 'gov8'
 
@@ -586,7 +643,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'A new research report highlights the importance of inclusive policies and practices in Nepal’s public sector.',
                             'date'          => '2025-08-20',
                             'color'         => 'green',
-                            'read_more_link'=> '/news/inclusive-governance-report',
+                            'read_more_link' => '/news/inclusive-governance-report',
                             'image'         => 'news/article2.jpg',
                             'slug'          => 'gov19'
 
@@ -597,7 +654,7 @@ class SettingsTableSeeder extends Seeder
                             'excerpt'       => 'Local communities participated in interactive sessions to enhance engagement and governance practices.',
                             'date'          => '2025-07-15',
                             'color'         => 'red',
-                            'read_more_link'=> '/news/community-engagement-seminar',
+                            'read_more_link' => '/news/community-engagement-seminar',
                             'image'         => 'news/article3.jpg',
                             'slug'          => 'gov167'
 
@@ -608,6 +665,57 @@ class SettingsTableSeeder extends Seeder
                     'newsletter_text'    => 'Subscribe to our newsletter to receive the latest news, events, and publications from CIGP.',
                 ], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE),
             ],
+            [
+                'key' => 'presidents',
+                'value' => json_encode([
+                    'presidents' => [
+                        [
+                            'name' => 'Dr. Ram Shrestha',
+                            'tenure' => '2001–2003',
+                            'start_year' => '2001',
+                            'end_year' => '2003',
+                            'image' => 'images/presidents/ram.png',
+                            'education' => 'PhD in Economics, Tokyo University',
+                            'profession' => 'Professor at Tribhuvan University',
+                            'achievements' => [
+                                ['achievement' => 'Established JUAAN in 2001'],
+                                ['achievement' => 'Strengthened ties with Japan Alumni Association'],
+                            ],
+                            'description' => 'He laid the foundation of JUAAN and inspired many graduates.',
+                        ],
+                        [
+                            'name' => 'Prof. Sita Koirala',
+                            'tenure' => '2004–2006',
+                            'start_year' => '2004',
+                            'end_year' => '2006',
+                            'image' => 'images/presidents/sita.png',
+                            'education' => 'MSc in Engineering, Kyoto University',
+                            'profession' => 'Senior Engineer at Kumo Labs',
+                            'achievements' => [
+                                ['achievement' => 'Expanded alumni network internationally'],
+                                ['achievement' => 'Initiated annual alumni meetups'],
+                            ],
+                            'description' => 'She played a key role in expanding JUAAN’s reach globally.',
+                        ],
+                        [
+                            'name' => 'Mr. Current President',
+                            'tenure' => '2023–Present',
+                            'start_year' => '2023',
+                            'end_year' => null,
+                            'image' => 'images/presidents/current.png',
+                            'education' => 'MBA, Osaka University',
+                            'profession' => 'CEO at Mandala Agrifresh',
+                            'achievements' => [
+                                ['achievement' => 'Modernized JUAAN digital presence'],
+                                ['achievement' => 'Introduced mentorship programs for young alumni'],
+                            ],
+                            'description' => 'Currently leading JUAAN with a focus on innovation and alumni engagement.',
+                        ],
+                    ],
+                ])
+            ]
+
+
 
         ]);
     }

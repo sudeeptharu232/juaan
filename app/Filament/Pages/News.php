@@ -17,6 +17,7 @@ use Filament\Forms\Components\Select;
 use Illuminate\Support\Facades\Storage;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\RichEditor;
+use Filament\Forms\Components\Grid;
 
 
 
@@ -65,6 +66,7 @@ class News extends Page implements Forms\Contracts\HasForms
                             ->schema([
                                 TextInput::make('category')->required(),
                                 TextInput::make('title')->required(),
+                                TextInput::make('location')->nullable(),
                                 TextInput::make('slug')
                                     ->required()
                                     ->unique()
@@ -92,6 +94,18 @@ class News extends Page implements Forms\Contracts\HasForms
                                 DatePicker::make('date')
                                     ->required()
                                     ->displayFormat('F d, Y'),
+                                Grid::make(2)
+                                    ->schema([
+                                        TextInput::make('from_time')
+                                            ->label('From Time')
+                                            ->type('time')
+                                            ->nullable(),
+
+                                        TextInput::make('to_time')
+                                            ->label('To Time')
+                                            ->type('time')
+                                            ->nullable(),
+                                    ]),
                                 Select::make('color')
                                     ->options([
                                         'red' => 'Red',

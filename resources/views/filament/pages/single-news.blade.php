@@ -1,91 +1,59 @@
 @extends('home')
 @section('content')
 
-<main id="primary" class="site-main">
-        <section class="project__single section">
-            <div class="uk-container uk-container-small">
-                <div class="project__title">
-                    {{-- <span class="projectStatus">Completed Projects</span> --}}
-                    <h1>
-                        {{ $article['title'] }}</h1>
-                    <div class="postMeta">
-                        <div class="uk-flex uk-flex-between uk-flex-middle">
-                            <div class="proPostDate">
-                                <i class="fa-regular fa-calendar"></i>
-                                <p>{{ \Carbon\Carbon::parse($article['date'])->format('d F, Y') }}</p>
-                            </div>
-
-
-
+  <section class="news-details-section">
+        <span class="section-header"></span>
+        <header class="section-header">
+            <h2 class="section-title">News Details</h2>
+            <div class="section-divider"></div>
+        </header>
+            <div class="container">
+                <div class="news-details-container">
+                    <!-- News Information -->
+                    <div class="news-info-wrapper">
+                        <div class="news-image-wrapper">
+                            <img src="{{ asset('storage/'.$news['image']) }}" alt="News Image" class="news-detail-image" id="newsImage">
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="featured-img uk-margin-top">
-                <div class="uk-container">
-                   <img src="{{ asset('storage/'.$article['image']) }}"
-                            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                            class="leader-image" />
-                </div>
-            </div>
+                        <div class="news-meta-info">
+                            <div class="news-date-display" id="newsDate">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>{{ \Carbon\Carbon::parse($news['date'])->format('F j, Y') }}</span>
+                            </div>
+                        </div>
 
+                        <h1 class="news-title-main" id="newsTitle">{{ $news['title'] ?? '' }}</h1>
 
-            <div class="uk-section">
-                <div class="uk-container uk-container-small">
+                        <div class="news-description" id="newsDescription">
+                            <p>{!! $news['excerpt'] !!}</p>
+                        </div> 
 
-                    <div class="contentarea">
-                        {!! $article['excerpt'] !!}
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Related NEws -->
-        <section class="related__news">
-            <div class="uk-container">
-                <div class="main-title-wrap">
-                    <h2 class="main-title uk-text-uppercase">Related News & Updates</h2>
-                </div>
-
-                <div class="uk-grid uk-grid-medium" data-uk-grid>
-                    @if($related)
-                    @foreach ($related as $relate)
+                        <div class="news-content" id="newsContent">
+                            <!-- Full news content will be loaded here -->
+                            
+                        </div>
                         
-                    <div class="uk-width-1-3@m">
-                        <div class="project-card">
-                            <a href="{{ route('news.single', $relate['slug']) }}">
-                                 <img src="{{ asset('storage/'.$relate['image']) }}"
-                            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                            class="leader-image" />
+                        <!-- Action Buttons -->
+                        <div class="news-actions">
+                            <button class="action-btn share-btn" id="shareBtn">
+                                <i class="fas fa-share-alt"></i>
+                                Share News
+                            </button>
+                            <a href="{{ asset('news') }}" class="action-btn back-btn">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to News
                             </a>
-                            <div class="project-description">
-                                <h3 class="project-title">
-                                    <a href="{{ route('news.single', $relate['slug']) }}">
-                                        {{ $relate['title'] }}
-                                    </a>
-                                </h3>
-                                <p>
-                                    {!! \Illuminate\Support\Str::limit($relate['excerpt'] ?? '', 100, '...') !!}
-                                </p>
-                                <a href="{{ route('news.single', $relate['slug']) }}" class="anchor-text"> Learn More </a>
-                            </div>
                         </div>
                     </div>
-                    
-                    @endforeach
-                        
-                    @endif
-                    
                 </div>
+
+                <!-- Related News Section -->
+                <!-- <div class="related-news-section"> -->
+                    <!-- <h3 class="related-news-title">Other News</h3> -->
+                    <!-- <div class="related-news-grid" id="relatedNews"> -->
+                        <!-- Related news will be loaded here -->
+                    <!-- </div> -->
+                <!-- </div> -->
             </div>
         </section>
-        <!-- Related NEws -->
-
-
-
-
-        <!-- partners block -->
-    </main>
 
 @endsection

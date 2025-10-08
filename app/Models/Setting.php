@@ -19,7 +19,9 @@ class Setting extends Model
             'resources_links',
             'social_links',
             'homepage_banners',
+            'president_message',
             'intro_offers',
+            'terms_conditions',
             'intro_highlights',
             'services',
         ])) {

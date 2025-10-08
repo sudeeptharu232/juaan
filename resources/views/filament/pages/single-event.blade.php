@@ -1,91 +1,71 @@
 @extends('home')
 @section('content')
 
-<main id="primary" class="site-main">
-        <section class="project__single section">
-            <div class="uk-container uk-container-small">
-                <div class="project__title">
-                    {{-- <span class="projectStatus">Completed Projects</span> --}}
-                    <h1>
-                        {{ $article['title'] }}</h1>
-                    <div class="postMeta">
-                        <div class="uk-flex uk-flex-between uk-flex-middle">
-                            <div class="proPostDate">
-                                <i class="fa-regular fa-calendar"></i>
-                                <p>{{ \Carbon\Carbon::parse($article['date'])->format('d F, Y') }}</p>
-                            </div>
-
-
-
+ <main class="single-event-main">
+        <!-- Hero Section -->
+       @php
+       @endphp
+        <!-- Event Details Section -->
+        <section class="event-details-section">
+            <span class="section-header"></span>
+        <header class="section-header">
+                        <h2 class="section-title">Event Details</h2>
+                        <div class="section-divider"></div>
+                    </header>
+            <div class="container">
+                <div class="event-details-container">
+                    
+                    <!-- Event Information -->
+                    <div class="event-info-wrapper">
+                        <!-- Event Image -->
+                        <div class="event-image-wrapper">
+                            <img src="{{ asset('storage/'.$event['image']) }}" alt="Event Image" class="event-detail-image" id="eventImage">
+                            <div class="event-status-badge status-{{ \Illuminate\Support\Str::lower($event['status']) }}" id="eventStatus">{{ $event['status'] }}</div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="featured-img uk-margin-top">
-                <div class="uk-container">
-                   <img src="{{ asset('storage/'.$article['image']) }}"
-                            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                            class="leader-image" />
-                </div>
-            </div>
-
-
-            <div class="uk-section">
-                <div class="uk-container uk-container-small">
-
-                    <div class="contentarea">
-                        {!! $article['description'] !!}
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Related NEws -->
-        <section class="related__news">
-            <div class="uk-container">
-                <div class="main-title-wrap">
-                    <h2 class="main-title uk-text-uppercase">Workshops & Events</h2>
-                </div>
-
-                <div class="uk-grid uk-grid-medium" data-uk-grid>
-                    @if($related)
-                    @foreach ($related as $relate)
-                        
-                    <div class="uk-width-1-3@m">
-                        <div class="project-card">
-                            <a href="{{ route('event.single', $relate['slug']) }}">
-                                 <img src="{{ asset('storage/'.$relate['image']) }}"
-                            onerror="this.onerror=null; this.src='{{ asset('storage/fallback.png') }}';" alt="cigp"
-                            class="leader-image" />
+                        <h1 class="event-title-main" id="eventTitle">{{ $event['title'] ?? '' }}</h1>
+                        <div class="event-meta-info">
+                            <div class="event-date-display" id="eventDate">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>{{ \Carbon\Carbon::parse($event['date'])->format('F j, Y') }}</span>
+                            </div>
+                            <div class="event-time-display" id="eventTime">
+                                <i class="fas fa-clock"></i>
+                                <span>{{ \Carbon\Carbon::createFromFormat('H:i', $event['time'])->format('g:i A') }}</span>
+                            </div>
+                            <div class="event-location-display" id="eventLocation">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>{{ $event['location'] ?? '' }}</span>
+                            </div>
+                        </div>
+                        <div class="event-description" id="eventDescription">
+                            <p>{!! $event['description'] !!}</p>
+                        </div>
+                        <div class="event-content" id="eventContent">
+                            <!-- Full event content will be loaded here -->
+                        </div>
+                        <!-- Action Buttons -->
+                        <div class="event-actions">
+                            <button class="action-btn share-btn" id="shareBtn">
+                                <i class="fas fa-share-alt"></i>
+                                Share Event
+                            </button>
+                            <a href="{{ asset('events') }}" class="action-btn back-btn">
+                                <i class="fas fa-arrow-left"></i>
+                                Back to Events
                             </a>
-                            <div class="project-description">
-                                <h3 class="project-title">
-                                    <a href="{{ route('event.single', $relate['slug']) }}">
-                                        {{ $relate['title'] }}
-                                    </a>
-                                </h3>
-                                <p>
-                                    {!! \Illuminate\Support\Str::limit($relate['description'] ?? '', 100, '...') !!}
-                                </p>
-                                <a href="{{ route('event.single', $relate['slug']) }}" class="anchor-text"> Learn More </a>
-                            </div>
                         </div>
                     </div>
-                    
-                    @endforeach
-                        
-                    @endif
-                    
                 </div>
+                
+                <!-- Related Events Section -->
+                <!-- <div class="related-events-section"> -->
+                    <!-- <h3 class="related-events-title">Other Events</h3> -->
+                    <!-- <div class="related-events-grid" id="relatedEvents"> -->
+                        <!-- Related events will be loaded here -->
+                    <!-- </div> -->
+                <!-- </div> -->
             </div>
         </section>
-        <!-- Related NEws -->
-
-
-
-
-        <!-- partners block -->
     </main>
 
 @endsection

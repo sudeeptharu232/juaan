@@ -27,24 +27,24 @@ class HomepageBanner extends Page implements HasForms
 
     public function mount(): void
     {
-   $banners = Setting::where('key', 'homepage_banners')->value('value');
+        $banners = Setting::where('key', 'homepage_banners')->value('value');
 
-    $decoded = null;
+        $decoded = null;
 
-    if ($banners) {
-        $decoded = json_decode($banners, true);
+        if ($banners) {
+            $decoded = json_decode($banners, true);
 
-        // If still a string, decode again (double-encoded case)
-        if (is_string($decoded)) {
-            $decoded = json_decode($decoded, true);
+            // If still a string, decode again (double-encoded case)
+            if (is_string($decoded)) {
+                $decoded = json_decode($decoded, true);
+            }
         }
-    }
 
-    $this->homepage_banners = $decoded ?: [];
+        $this->homepage_banners = $decoded ?: [];
 
-    $this->form->fill([
-        'homepage_banners' => $this->homepage_banners,
-    ]);
+        $this->form->fill([
+            'homepage_banners' => $this->homepage_banners,
+        ]);
     }
 
 
@@ -81,10 +81,13 @@ class HomepageBanner extends Page implements HasForms
                                     Storage::disk('public')->delete($filePath);
                                 }
                             }),
-                            Forms\Components\TextInput::make('title')
-                        ->label('Banner Title')
-                        ->placeholder('Enter banner heading...')
-                        ->required(),
+                        Forms\Components\TextInput::make('title')
+                            ->label('Banner Title')
+                            ->placeholder('Enter banner heading...')
+                            ->required(),
+                        Forms\Components\Textarea::make('description')
+                            ->label('Banner Description')
+                            ->placeholder('Description'),
                     ])
                     ->maxItems(10)
                     ->columns(1),

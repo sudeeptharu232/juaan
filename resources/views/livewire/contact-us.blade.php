@@ -1,20 +1,36 @@
- <form class="contact-form" wire:submit.prevent="saveContact">
-                    <div class="input-group">
-                        <label for="name"><i class="fas fa-user"></i> Your Name</label>
-                        <input class="input-contact" type="text" id="name"  wire:model="name" name="name" required />
-                    </div>
-                    <div class="input-group">
-                        <label for="email"><i class="fas fa-envelope"></i> Your Email</label>
-                        <input class="input-contact" type="email" id="email"  wire:model="email" name="email" required />
-                    </div>
-                    <div class="input-group">
-                        <label for="message"><i class="fas fa-comment-dots"></i> Your Message</label>
-                        <textarea id="message" name="message" rows="5"  wire:model="message" required></textarea>
-                    </div>
-                    <button type="submit">Send Message</button>
-          @if(session()->has('message'))
-          <div class="text-center" style="color: green">
-            {{ session()->get('message') }}
-          </div>
-          @endif
-        </form>
+<form class="contact-form" id="contactForm" wire:submit.prevent="saveContact">
+    <div class="form-row">
+        <div class="form-group">
+            <label for="name" class="form-label">Name</label>
+            <input type="text" id="name" name="name" wire:model="name" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" wire:model="email" class="form-input" required>
+        </div>
+    </div>
+    <div class="form-row">
+        <div class="form-group">
+            <label for="phone" class="form-label">Phone Number</label>
+            <input type="text" id="phone" name="phone" wire:model="phone" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label for="subject" class="form-label">Subject</label>
+            <input type="text" id="subject" name="subject" wire:model="subject" class="form-input" required>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label for="message" class="form-label">Message</label>
+        <textarea id="message" name="message" wire:model="message" class="form-textarea" rows="5" required></textarea>
+    </div>
+    <button type="submit" class="submit-btn">
+        <i class="fas fa-paper-plane"></i>
+        Send Message
+    </button>
+    @if(session()->has('message'))
+    <div class="text-center" style="color: green">
+        {{ session()->get('message') }}
+    </div>
+    @endif
+</form>

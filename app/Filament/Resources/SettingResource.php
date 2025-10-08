@@ -270,8 +270,69 @@ class SettingResource extends Resource
                         ->reorderable(),
                 ])
                 ->columnSpanFull(),
+            // President Message
+            str_contains($key, 'president_message') =>
+            Forms\Components\Group::make()
+                ->schema([
+                    Forms\Components\FileUpload::make('value.image')
+                        ->label('President Image')
+                        ->image()
+                        ->disk('public')
+                        ->directory('settings/president')
+                        ->visibility('public')
+                        ->maxSize(8192)
+                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                        ->columnSpanFull(),
+                    Forms\Components\TextInput::make('value.main_title')
+                        ->label('Main Title')
+                        ->default('Message from the President')
+                        ->required(),
+
+                    Forms\Components\TextInput::make('value.greeting_title')
+                        ->label('Greeting Title')
+                        ->default('Greetings and Warm Welcome to JUAAN!')
+                        ->required(),
+
+                    Forms\Components\TextInput::make('value.namaste')
+                        ->label('Namaste / Japanese Greeting')
+                        ->default('Namaste こんにちは'),
+
+                    Forms\Components\TextInput::make('value.salutation')
+                        ->label('Salutation')
+                        ->default('Dear Esteemed Alumni,'),
+
+                    Forms\Components\RichEditor::make('value.body')
+                        ->label('Message Body')
+                        ->toolbarButtons([
+                            'bold',
+                            'italic',
+                            'underline',
+                            'link',
+                            'bulletList',
+                            'orderedList',
+                            'h2',
+                            'h3'
+                        ])
+                        ->columnSpanFull()
+                        ->required(),
+                ])
+                ->columnSpanFull(),
 
 
+            // Terms & Conditions (Repeater)
+            str_contains($key, 'terms_conditions') =>
+            Forms\Components\Repeater::make('value')
+                ->label($label)
+                ->schema([
+                    Forms\Components\Textarea::make('term')
+                        ->label('Condition')
+                        ->rows(2)
+                        ->required(),
+                ])
+                ->default([])
+                ->addActionLabel('Add Term')
+                ->reorderable()
+                ->columnSpanFull(),
 
 
 

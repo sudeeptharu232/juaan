@@ -51,7 +51,7 @@ class SuperAdminSeeder extends Seeder
 
         // Create superadmin user
         $superAdmin = User::firstOrCreate(
-            ['email' => 'superadmin@cigpnepal.com'],
+            ['email' => 'superadmin@juaan.com'],
             [
                 'name' => 'Super Admin',
                 'password' => bcrypt('password'), // Change this password!
@@ -59,7 +59,7 @@ class SuperAdminSeeder extends Seeder
         );
 
          $admin = User::firstOrCreate(
-            ['email' => 'admin@cigpnepal.com'],
+            ['email' => 'admin@juaan.com'],
             [
                 'name' => 'Admin',
                 'password' => bcrypt('Q=19q!gsq|a9'), // Change this password!
