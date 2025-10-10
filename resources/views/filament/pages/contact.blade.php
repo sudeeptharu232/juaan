@@ -6,7 +6,7 @@
         <!-- Contact Section -->
         <section class = "contact-section">
             <header class="section-header">
-                <h2 class="section-title">{{ $contact['hero_title'] }}</h2>
+                <h2 class="section-title">{{ $contact['hero_title'] ?? ''}}</h2>
                 <div class="section-divider"></div>
             </header>
             <div class = "container">

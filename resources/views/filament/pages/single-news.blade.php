@@ -12,7 +12,11 @@
                     <!-- News Information -->
                     <div class="news-info-wrapper">
                         <div class="news-image-wrapper">
-                            <img src="{{ asset('storage/'.$news['image']) }}" alt="News Image" class="news-detail-image" id="newsImage">
+                            {{-- <img src="{{ asset('storage/'.$news['image']) }}" alt="News Image" class="news-detail-image" id="newsImage"> --}}
+                             <img id="newsImage" class="news-detail-image"
+                            src="{{ !empty($news['image']) ? asset('storage/' . $news['image']) : asset('frontend/assets/images/juaan-logo.jpg') }}"
+                            alt="JUAAN Members Group Photo"
+                            onerror="this.src='{{ asset('frontend/assets/images/juaan-logo.jpg') }}';">
                         </div>
                         <div class="news-meta-info">
                             <div class="news-date-display" id="newsDate">

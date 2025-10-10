@@ -3,27 +3,7 @@
 @section('content')
 <main class="about-us-main">
   <!-- Hero Section -->
-  <!-- <section class="hero-section">
-            <div class="hero-background">
-        <img src="/images/JUAAN_20220805173521.jpg" alt="JUAAN Members Group Photo" class="hero-image">
-            <div class="hero-overlay"></div>
-            </div>
-            <div class="hero-content">
-            <div class="container">
-                <h1 class="hero-title">MEMBERS</h1>
-            
-                <nav class="breadcrumb" aria-label="Breadcrumb">
-                <ol class="breadcrumb-list">
-                    <li class="breadcrumb-item">
-                    <a href="../index.php" class="breadcrumb-link">Home</a>
-                    </li>
-                    <li class="breadcrumb-separator">/</li>
-                    <li class="breadcrumb-item current" aria-current="page">Members</li>
-                </ol>
-                </nav>
-            </div>
-            </div>
-        </section> -->
+
 
   <section class="members-section">
     <div class="container">
@@ -31,8 +11,8 @@
       <header class="section-header">
         <div class="header-content">
           <div class="header-text">
-            <h2 class="section-title">Our Alumni Network</h2>
-            <p class="section-description">Connect with our distinguished alumni community from Japanese universities
+            <h2 class="section-title">{{ $alumni['title'] ?? ''}}</h2>
+            <p class="section-description">{{ $alumni['subtitle'] ?? ''}}
             </p>
           </div>
 
@@ -46,16 +26,22 @@
         <div class="filter-container">
           <select id="universityFilter" class="filter-select">
             <option value="">All Universities</option>
-            <option value="University of Tokyo">University of Tokyo</option>
-            <option value="Kyoto University">Kyoto University</option>
+            @if(!empty($universities))
+            @foreach ($universities as $university)
+
+
+            <option value="{{ $university }}">{{ $university }}</option>
+            @endforeach
+            @endif
+            {{-- <option value="Kyoto University">Kyoto University</option>
             <option value="Osaka University">Osaka University</option>
             <option value="Tohoku University">Tohoku University</option>
             <option value="Nagoya University">Nagoya University</option>
-            <option value="Hokkaido University">Hokkaido University</option>
+            <option value="Veniam est fugiat">Veniam est fugiat</option> --}}
           </select>
         </div>
         <div class="search-container">
-          <i class="fas fa-search search-icon"></i>
+          <i class="fas fa-search search-icon" style="margin-top: 3px"></i>
           <input type="text" id="memberSearch" class="search-input" placeholder="Search members">
         </div>
       </div>
@@ -102,28 +88,22 @@
                   <div class="member-email">{{ $member->email ?? '' }}</div>
                 </td>
                 <td>
-                 
-                  <button 
-  class="view-btn" 
-  data-fullname="{{ $member->fullname }}"
-  data-field-of-study="{{ $member->field_of_study ?? '' }}"
-  data-graduated-from="{{ $member->graduated_from ?? '' }}"
-  data-degree="{{ $member->degree_obtained ?? '' }}"
-  data-email="{{ $member->email ?? '' }}"
-  data-phone="{{ $member->phone ?? '' }}"
-  data-organization="{{ $member->organization ?? '' }}"
-  data-image="{{ $member->image ?? '' }}"
-  data-address="{{ $member->address ?? '' }}"
-  data-occupation="{{ $member->occupation ?? '' }}"
-  data-degree_obtained="{{ $member->degree_obtained ?? '' }}"
- data-joined="{{ $member->created_at ? $member->created_at->format('d F Y') : '' }}"
 
-  data-image="{{ $member->image ?? '' }}"
-  data-image="{{ $member->image ?? '' }}"
-  data-description="{{ $member->about ?? '' }}">
-  <i class="fas fa-eye"></i>
-  <span>View User</span>
-</button>
+                  <button class="view-btn" data-fullname="{{ $member->fullname }}"
+                    data-field-of-study="{{ $member->field_of_study ?? '' }}"
+                    data-graduated-from="{{ $member->graduated_from ?? '' }}"
+                    data-degree="{{ $member->degree_obtained ?? '' }}" data-email="{{ $member->email ?? '' }}"
+                    data-phone="{{ $member->phone ?? '' }}" data-organization="{{ $member->organization ?? '' }}"
+                    data-image="{{ $member->image ?? '' }}" data-address="{{ $member->address ?? '' }}"
+                    data-occupation="{{ $member->occupation ?? '' }}"
+                    data-degree_obtained="{{ $member->degree_obtained ?? '' }}"
+                    data-membership_type="{{ $member->membership_type ?? '' }}"
+                    data-joined="{{ $member->created_at ? $member->created_at->format('d F Y') : '' }}"
+                    data-image="{{ $member->image ?? '' }}" data-image="{{ $member->image ?? '' }}"
+                    data-description="{{ $member->about ?? '' }}">
+                    <i class="fas fa-eye"></i>
+                    <span>View User</span>
+                  </button>
                 </td>
               </tr>
 
@@ -151,7 +131,7 @@
       </div>
 
       <!-- Pagination -->
-      <div class="pagination-container">
+      {{-- <div class="pagination-container">
         <div class="pagination-info">
           <span id="paginationInfo">Showing 1-10 of 25 members</span>
         </div>
@@ -167,6 +147,14 @@
             Next
             <i class="fas fa-chevron-right"></i>
           </button>
+        </div>
+      </div> --}}
+      <div class="pagination-container">
+        <div class="pagination-info">
+          Showing {{ $members->firstItem() }} - {{ $members->lastItem() }} of {{ $members->total() }} members
+        </div>
+        <div class="pagination-links">
+          {!! $members->links('filament.pages.pagination') !!}
         </div>
       </div>
     </div>
@@ -223,7 +211,7 @@
                   <span id="modalMemberLocation">Kathmandu, Nepal</span>
                 </div>
               </div>
-              <div class="contact-item" >
+              <div class="contact-item">
                 <i class="fas fa-briefcase"></i>
                 <div>
                   <label>Organization</label>
@@ -248,38 +236,38 @@
                 <strong>University:</strong>
                 <span id="modalUniversity">University Name</span>
               </div>
-              <div class="background-item">
+              {{-- <div class="background-item">
                 <strong>Graduation Year:</strong>
                 <span id="modalGraduationYear">Year</span>
-              </div>
-              <div class="background-item">
+              </div> --}}
+              {{-- <div class="background-item">
                 <strong>Professional Experience:</strong>
                 <span id="modalExperience">Years of experience</span>
-              </div>
+              </div> --}}
               <div class="background-item">
                 <strong>Specialization:</strong>
                 <span id="modalSpecialization">Area of expertise</span>
               </div>
-              <div class="background-item">
+              {{-- <div class="background-item">
                 <strong>Current Position:</strong>
                 <span id="modalCurrentPosition">Position</span>
-              </div>
+              </div> --}}
             </div>
           </div>
 
-          <div class="detail-section description-section">
+          {{-- <div class="detail-section description-section">
             <h4><i class="fas fa-info-circle"></i> About</h4>
             <div class="description-content" id="modalDescription">
               <p id="modalContributions">Contributions and background information will be displayed here.</p>
             </div>
-          </div>
+          </div> --}}
 
           <div class="detail-section responsibilities-section">
             <h4><i class="fas fa-tasks"></i> JUAAN Involvement</h4>
             <ul class="responsibilities-list" id="modalResponsibilities">
               <li><strong>Member Since:</strong> <span id="modalMemberSince">Year</span></li>
               <li><strong>Committee Roles:</strong> <span id="modalCommitteeRoles">Roles</span></li>
-              <li><strong>Contributions:</strong> <span id="modalContributions">Contributions</span></li>
+              {{-- <li><strong>Contributions:</strong> <span id="modalContributions">Contributions</span></li> --}}
             </ul>
           </div>
         </div>
@@ -289,8 +277,6 @@
 
 </main>
 <script>
-  function openMemberModal2(button){
-console.log('fkjasd,as');
-  }
+
 </script>
 @endsection

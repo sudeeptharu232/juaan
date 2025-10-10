@@ -8,9 +8,9 @@
         <div class="container">
             <div class="section-header">
                 <span class="section-header"></span>
-                <h2 class="section-title">{{ $benefits['section_title'] }}</h2>
+                <h2 class="section-title">{{ $benefits['section_title'] ?? ''}}</h2>
                 <p class="section-description">
-                    {{$benefits['section_description']}}
+                    {{$benefits['section_description'] ?? ''}}
                 </p>
                 <div class="section-divider"></div>
             </div>
@@ -50,7 +50,7 @@
             </div>
 
                 <div class="how-to-use">
-                    <h3 class="how-to-title">{{ $benefits['second_title'] }}</h3>
+                    <h3 class="how-to-title">{{ $benefits['second_title'] ?? ''}}</h3>
                     <div class="steps-grid">
                         @if(!empty($benefits['steps']))
                         @foreach ($benefits['steps'] as $step)

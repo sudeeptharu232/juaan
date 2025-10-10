@@ -27,6 +27,8 @@ function openMemberModal2(button) {
   const address = button.dataset.address || 'N/A';
   const organization = button.dataset.organization || 'N/A';
   const description = button.dataset.description || 'N/A';
+  const occupation = button.dataset.occupation || 'N/A';
+  const membership_type = button.dataset.membership_type || 'N/A';
 
   console.log('Data extracted:', { fullname, email, phone, image,joined });
 
@@ -48,9 +50,12 @@ const profileImage = document.getElementById('modalProfileImage');
   setElementText('modalDegree', degree);
   setElementText('modalMemberEmail', email);
   setElementText('modalMemberPhone', phone);
+  setElementText('modalCommitteeRoles', membership_type);
   setElementText('modalGraduationYear', degree_obtained);
   setElementText('modalMemberLocation', address);
   setElementText('modalOrganization', organization);
+  setElementText('modalMemberSince', joined);
+  setElementText('modalSpecialization', occupation);
   setElementText('modalContributions', description);
   setElementText('modalFieldOfStudy', fieldOfStudy);
 
@@ -153,30 +158,31 @@ function handleSearchAndFilter() {
   const memberSearch = document.getElementById("memberSearch");
   const universityFilter = document.getElementById("universityFilter");
   const noResults = document.getElementById("noResults");
-  
+
   const searchTerm = memberSearch ? memberSearch.value.toLowerCase().trim() : "";
-  const universityValue = universityFilter ? universityFilter.value : "";
-  
+  const universityValue = universityFilter ? universityFilter.value.toLowerCase().trim() : "";
+
   const tbody = document.getElementById("membersTableBody");
   if (!tbody) return;
-  
+
   const rows = tbody.querySelectorAll("tr");
   let visibleCount = 0;
-  
+
   rows.forEach(row => {
     const name = row.querySelector(".member-name")?.textContent.toLowerCase() || "";
     const designation = row.querySelector(".member-designation")?.textContent.toLowerCase() || "";
-    const university = row.querySelector(".member-university")?.textContent || "";
+    const university = row.querySelector(".member-university")?.textContent.toLowerCase().trim() || "";
     const email = row.querySelector(".member-email")?.textContent.toLowerCase() || "";
-    
+
     const matchesSearch = !searchTerm || 
       name.includes(searchTerm) || 
       designation.includes(searchTerm) || 
-      university.toLowerCase().includes(searchTerm) || 
+      university.includes(searchTerm) || 
       email.includes(searchTerm);
-    
+
+    // ✅ FIX: case-insensitive and trimmed comparison
     const matchesUniversity = !universityValue || university === universityValue;
-    
+
     if (matchesSearch && matchesUniversity) {
       row.style.display = "";
       visibleCount++;
@@ -184,8 +190,8 @@ function handleSearchAndFilter() {
       row.style.display = "none";
     }
   });
-  
-  // Show/hide no results message
+
+  // Show/hide "No results" message
   const tableWrapper = document.querySelector(".table-wrapper");
   if (visibleCount === 0) {
     if (noResults) noResults.style.display = "block";
@@ -194,7 +200,7 @@ function handleSearchAndFilter() {
     if (noResults) noResults.style.display = "none";
     if (tableWrapper) tableWrapper.style.display = "block";
   }
-  
+
   // Update pagination info
   const paginationInfo = document.getElementById("paginationInfo");
   if (paginationInfo) {
@@ -202,6 +208,7 @@ function handleSearchAndFilter() {
     paginationInfo.textContent = `Showing ${visibleCount} of ${total} members`;
   }
 }
+
 
 // Setup table sorting
 function setupTableSorting() {

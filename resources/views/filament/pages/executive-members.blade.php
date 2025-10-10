@@ -6,8 +6,8 @@
             <!-- Section Header -->
             <header class="section-header">
                 <span class="section-header"></span>
-                <h2 class="section-title">Our Executive Team</h2>
-                <p class="section-description">Meet the dedicated leaders guiding JUAAN towards excellence and fostering stronger Nepal-Japan relations</p>
+                <h2 class="section-title">{{ $executives['title'] ?? ''}}</h2>
+                <p class="section-description">{{ $executives['subtitle'] ?? ''}}</p>
                 <div class="section-divider"></div>
             </header>
 
@@ -121,4 +121,11 @@
             </div>
         </div>
     </div>
+   
+    <script>
+            const storageBaseUrl = "{{ asset('storage') }}";
+
+    // Pass the Laravel $executives array to JavaScript
+    window.executivesData = @json(array_values($filteredMembers ?? []));
+</script>
 @endsection

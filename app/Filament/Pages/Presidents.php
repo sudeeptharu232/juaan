@@ -51,7 +51,7 @@ class Presidents extends Page implements Forms\Contracts\HasForms
                                         'regex' => 'The slug cannot contain spaces.',
                                     ]),
                             TextInput::make('name')->required(),
-                            TextInput::make('tenure')->required(),
+                            // TextInput::make('tenure')->placeholder('for example: 2022-2024, 2024-present'),
                             FileUpload::make('image')
                                 ->directory('images/presidents')
                                 ->image()
@@ -70,7 +70,7 @@ class Presidents extends Page implements Forms\Contracts\HasForms
                                 ->helperText('Leave empty if ongoing'),
                             Repeater::make('achievements')
                                 ->schema([
-                                    TextInput::make('')->label('Achievement'),
+                                    TextInput::make('achievement')->label('Achievement'),
                                 ])
                                 ->addActionLabel('Add Achievement'),
                             Textarea::make('description')->rows(4),

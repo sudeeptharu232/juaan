@@ -14,7 +14,7 @@
                 <span class="option-text">Life Member</span>
             </label>
             <label class="membership-option">
-                <input type="radio" wire:model="membersmembershipTypehip_type" value="associate" required>
+                <input type="radio" wire:model="membershipType" value="associate" required>
                 <span class="radio-custom"></span>
                 <span class="option-text">Associate Member</span>
             </label>

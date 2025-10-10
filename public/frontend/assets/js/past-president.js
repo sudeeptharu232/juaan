@@ -60,9 +60,14 @@
     // populateModalContent(president)
     //  document.getElementById("modalPresidentImage").src = president.image || "/placeholder.svg";
   // document.getElementById("modalPresidentImage").alt = president.name || "President Image";
-
+ const achievements = document.getElementById("modalAchievements");
+    achievements.innerHTML = president.achievements
+      .map((achievement) => `<li>${achievement.achievement}</li>`)
+      .join("");
   document.getElementById("modalPresidentName").innerHTML = president.name || "";
-  document.getElementById("modalPresidentTenure").innerHTML = `Tenure: ${president.tenure || "N/A"}`;
+document.getElementById("modalPresidentTenure").innerHTML =
+  `Tenure: ${president.start_year ?? 'N/A'} - ${president.end_year ?? 'Present'}`;
+
   document.getElementById("modalEducation").innerHTML = president.education
     ? ` ${president.education}`
     : "";
@@ -70,6 +75,7 @@
     ? ` ${president.profession}`
     : "";
   document.getElementById("modalDescription").innerHTML = president.description || "";
+    document.getElementById("modalProfileImage").src = `${storageBaseUrl}/${president.image}`;
 
     // Show modal
     presidentModal.classList.add("active")
@@ -163,7 +169,7 @@
         </div>
         <div class="president-info">
             <h3>${president.name}</h3>
-            <p class="tenure">${president.tenure}</p>
+            <p class="tenure">${president.start_year}-${president.end_year}</p>
             <p class="brief">${president.brief}</p>
             <div class="view-details">
                 <span>View Details</span>
@@ -209,12 +215,16 @@
     console.log(president.start_year)
 
     const startYear = president.start_year
-
+const truncatedDescription = president.description
+    ? (president.description.length > 400 
+        ? president.description.substring(0, 350) + "..." 
+        : president.description)
+    : "";
     item.innerHTML = `
         <div class="timeline-content">
             <h4 class="timeline-president">${president.name}</h4>
             <p class="timeline-tenure">President (${president.tenure})</p>
-            <p class="timeline-description">${president.description}</p>
+            <p class="timeline-description">${truncatedDescription}</p>
         </div>
         <div class="timeline-year">${startYear}</div>
     `

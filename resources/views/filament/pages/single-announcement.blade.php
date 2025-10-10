@@ -20,7 +20,11 @@
                     <div class="announcement-details-container">
                         <div class="announcement-info-wrapper">
                             <div class="announcement-image-wrapper">
-                                <img src="{{ asset('storage/'.$announcement['image']) }}" alt="Announcement Image" class="announcement-detail-image" id="announcementImage">
+                                {{-- <img src="{{ asset('storage/'.$announcement['image']) }}" alt="Announcement Image" class="announcement-detail-image" id="announcementImage"> --}}
+                                  <img id="announcementImage" class="announcement-detail-image"
+                            src="{{ !empty($announcement['image']) ? asset('storage/' . $announcement['image']) : asset('frontend/assets/images/juaan-logo.jpg') }}"
+                            alt="JUAAN Members Group Photo"
+                            onerror="this.src='{{ asset('frontend/assets/images/juaan-logo.jpg') }}';">
                             </div>
                             <h1 class="announcement-title-main" id="announcementTitle">{{ $announcement['title'] }}</h1>
                             <div class="announcement-meta-info">

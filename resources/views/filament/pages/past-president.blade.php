@@ -8,8 +8,8 @@
     <section class="timeline-section">
         <div class="container">
             <div class="timeline-header">
-                <h3 class="timeline-title">{{ $presidents['title'] }}</h3>
-                <p class="timeline-subtitle">{{$presidents['subtitle'] }}</p>
+                <h3 class="timeline-title">{{ $presidents['title'] ?? ''}}</h3>
+                <p class="timeline-subtitle">{{$presidents['subtitle'] ?? ''}}</p>
             </div>
 
             <div class="timeline-container" id="timelineContainer">
@@ -88,6 +88,10 @@
 <script>
     // Pass PHP array to JS
   const pastPresidents = @json($presidents['presidents'] ?? []);
+            const storageBaseUrl = "{{ asset('storage') }}";
+
+    window.executivesData = @json(array_values($filteredMembers ?? []));
+
   console.log(pastPresidents)
 </script>
 

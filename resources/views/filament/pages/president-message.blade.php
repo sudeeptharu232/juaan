@@ -6,23 +6,26 @@
         <article class="president-message">
             <!-- President's Image -->
             <div class="president-image-container">
-            <img src="{{ asset('/storage/'.$message['image']) }}" alt="President" class="president-image">
+                 <img class="president-image"
+                    src="{{ !empty($message['image']) ? asset('storage/' . $message['image']) : asset('frontend/assets/images/juaan-logo.jpg') }}"
+                    alt="JUAAN Members Group Photo"
+                    onerror="this.src='{{ asset('frontend/assets/images/juaan-logo.jpg') }}';">
             </div>
             
             <!-- Message Content -->
             <div class="message-content">
             <!-- Greeting Header -->
             <header class="message-header">
-                <h1 class="main-title">{{ $message['main_title'] }}</h1>
-                <h2 class="greeting-title">{{ $message['greeting_title'] }}</h2>
-                <p class="namaste">{{ $message['namaste'] }}</p>
-                <p class="salutation">{{ $message['salutation'] }}</p>
+                <h1 class="main-title">{{ $message['main_title']??'' }}</h1>
+                <h2 class="greeting-title">{{ $message['greeting_title'] ?? ''}}</h2>
+                <p class="namaste">{{ $message['namaste'] ?? ''}}</p>
+                <p class="salutation">{{ $message['salutation'] ?? ''}}</p>
             </header>
             
             <!-- Message Body -->
             <div class="message-body">
                 <p>
-               {!! $message['body'] !!}
+               {!! $message['body'] ?? ''!!}
                 </p>
             </div>
             </div>

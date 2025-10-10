@@ -25,7 +25,13 @@
         e.stopPropagation();
         const dropdown = this.closest('.dropdown');
         if (window.innerWidth <= 768) {
-          dropdowns.forEach((d) => {
+          // Close other dropdowns at the same level
+          const parentDropdown = dropdown.parentElement.closest('.dropdown');
+          const siblingsSelector = parentDropdown ? 
+            '.dropdown-menu > li > .dropdown' : 
+            '.nav-menu > li > .dropdown';
+          
+          document.querySelectorAll(siblingsSelector).forEach((d) => {
             if (d !== dropdown) {
               d.classList.remove('active');
             }

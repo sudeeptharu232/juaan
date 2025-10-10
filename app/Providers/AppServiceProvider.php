@@ -42,7 +42,8 @@ class AppServiceProvider extends ServiceProvider
         'linkedin',
         'instagram',
         'header_logo',
-        'footer_logo'
+        'footer_logo',
+        'logo_text'
     ])->get()->mapWithKeys(fn ($item) => [$item->key => $item->value])->toArray();
     // dd($settings);
 

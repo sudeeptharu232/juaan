@@ -19,13 +19,13 @@
         <article class="about-content">
           
           <header class="content-header">
-            <h2 class="about-section-title">{{ $about['banner_title'] }}</h2>
+            <h2 class="about-section-title">{{ $about['banner_title'] ?? '' }}</h2>
           </header>
           
           <div class="content-body">
             <p class="content-paragraph">
              
-                {!! $about['about_content'] !!}
+                {!! $about['about_content'] ?? '' !!}
             </p>
             
           

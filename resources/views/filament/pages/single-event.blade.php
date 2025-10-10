@@ -19,8 +19,15 @@
                     <div class="event-info-wrapper">
                         <!-- Event Image -->
                         <div class="event-image-wrapper">
-                            <img src="{{ asset('storage/'.$event['image']) }}" alt="Event Image" class="event-detail-image" id="eventImage">
-                            <div class="event-status-badge status-{{ \Illuminate\Support\Str::lower($event['status']) }}" id="eventStatus">{{ $event['status'] }}</div>
+                            {{-- <img src="{{ asset('storage/'.$event['image']) }}" alt="Event Image" class="event-detail-image" id="eventImage"> --}}
+                              <img id="eventImage" class="event-detail-image"
+                            src="{{ !empty($news['image']) ? asset('storage/' . $news['image']) : asset('frontend/assets/images/juaan-logo.jpg') }}"
+                            alt="JUAAN Members Group Photo"
+                            onerror="this.src='{{ asset('frontend/assets/images/juaan-logo.jpg') }}';">
+                            <div
+                            class="event-status status-{{ isset($event['status']) ? \Illuminate\Support\Str::lower($event['status']) : '' }}">
+                            {{ $event['status'] ?? '' }}
+                        </div>
                         </div>
                         <h1 class="event-title-main" id="eventTitle">{{ $event['title'] ?? '' }}</h1>
                         <div class="event-meta-info">

@@ -44,9 +44,10 @@
     } else if (member.designation.toLowerCase().includes("treasurer")) {
       badgeText = "Finance";
     }
+    const fullImageUrl = `${storageBaseUrl}/${member.image}`;
     card.innerHTML = `
       <div class="member-image-container">
-        <img src="${member.image}" alt="${member.name}" class="member-image" loading="lazy">
+        <img src="${fullImageUrl}" alt="${member.name}" class="member-image" loading="lazy">
         <div class="member-badge">${badgeText}</div>
       </div>
       <div class="member-info">
@@ -82,7 +83,7 @@
   }
 
   function populateModalContent(member) {
-    document.getElementById("modalProfileImage").src = member.image;
+    document.getElementById("modalProfileImage").src = `${storageBaseUrl}/${member.image}`;
     document.getElementById("modalProfileImage").alt = `${member.name} Profile Picture`;
     document.getElementById("modalMemberName").textContent = member.name;
     document.getElementById("modalMemberDesignation").textContent = member.designation;
@@ -107,14 +108,20 @@
       .split("\n\n")
       .map((paragraph) => `<p>${paragraph.trim()}</p>`)
       .join("");
+      console.log(member.responsibilities)
     const responsibilitiesList = document.getElementById("modalResponsibilities");
     responsibilitiesList.innerHTML = member.responsibilities
-      .map((responsibility) => `<li>${responsibility}</li>`)
+      .map((responsibility) => `<li>${responsibility.responsibility}</li>`)
       .join("");
   }
 
   function closeMemberModal() {
     memberModal.classList.remove("active");
+    memberModal.style.display = "none";
+    memberModal.removeAttribute('style');
+        memberModal.classList.remove("active");
+
+
     document.body.style.overflow = "auto";
     const activeCard = document.querySelector(".member-card:focus");
     if (activeCard) {
@@ -236,56 +243,23 @@
   // Dummy data and helpers (should be replaced with real data)
   function getAllExecutiveMembers() {
     // Dummy implementation
-    return [
-      {
-        id: 1,
-        name: "John Doe",
-        designation: "President",
-        image: "/images/president.png",
-        email: "john@example.com",
-        phone: "123-456-7890",
-        location: "New York",
-        organization: "JUAAN",
-        education: "Bachelor's in Business",
-        experience: "10 years in leadership",
-        specialization: "Corporate Strategy",
-        description:
-          "John Doe is the President of JUAAN. He has over 10 years of experience in corporate strategy and leadership.",
-        responsibilities: ["Oversee company operations", "Set strategic direction"],
-      },
-      {
-        id: 2,
-        name: "Jane Smith",
-        designation: "Secretary",
-        image: "jane.jpg",
-        email: "jane@example.com",
-        phone: "098-765-4321",
-        location: "Los Angeles",
-        organization: "JUAAN",
-        education: "Master's in Administration",
-        experience: "8 years in administration",
-        specialization: "Office Management",
-        description:
-          "Jane Smith is the Secretary of JUAAN. She specializes in office management and has 8 years of experience.",
-        responsibilities: ["Manage office operations", "Handle correspondence"],
-      },
-      {
-        id: 3,
-        name: "Mike Johnson",
-        designation: "Treasurer",
-        image: "mike.jpg",
-        email: "mike@example.com",
-        phone: "555-555-5555",
-        location: "Chicago",
-        organization: "JUAAN",
-        education: "PhD in Finance",
-        experience: "12 years in finance",
-        specialization: "Financial Planning",
-        description:
-          "Mike Johnson is the Treasurer of JUAAN. He has a PhD in Finance and over 12 years of experience in financial planning.",
-        responsibilities: ["Manage company finances", "Prepare financial reports"],
-      },
-    ]
+    return window.executivesData.map((member, index) => ({
+    id: index + 1, // or use a real unique ID if available
+    name: member.name,
+    designation: member.designation,
+    image: member.image || '/placeholder.svg?height=150&width=150',
+    email: member.email,
+    phone: member.phone,
+    location: member.location,
+    organization: member.organization,
+    education: member.education,
+    experience: member.experience,
+    specialization: member.specialization,
+    description: member.description,
+    responsibilities: member.responsibilities || [],
+  }));
+     
+    
   }
   function getExecutiveMemberById(memberId) {
     const members = getAllExecutiveMembers()

@@ -23,8 +23,7 @@
                             class="logo"></a>
                     <div class="org-info">
                         <!-- <h1>JUAAN</h1> -->
-                        <p style="color:#2c5aa0; font-weight:bold;">सदस्यहरूको सशक्तिकरण र समुदायहरूको समृध्दी - नेपाल
-                            जापान सम्बन्धहरूमा मजबुती</p>
+                        <p style="color:#2c5aa0; font-weight:bold;">{{ $settings['logo_text'] }}</p>
                     </div>
                 </div>
                 <nav class="navigation">
@@ -42,10 +41,15 @@
                                     <a href="#executives" class="dropdown-toggle">Executives <i
                                             class="fas fa-chevron-down"></i></a>
                                     <ul class="dropdown-menu">
-                                        <li><a href="/executive-members">Executive Committee 2025-2027</a></li>
-                                        {{-- <li><a href="#executive-member-2023-2025">Executive Committee 2023-2025</a></li>
-                                        <li><a href="#executive-member-2021-2023">Executive Committee 2021-2023</a></li>
-                                        <li><a href="#executive-member-2019-2021">Executive Committee 2019-2021</a></li> --}}
+                                        <li><a href="/executive-members/2025-2027">Executive Committee 2025-2027</a>
+                                        </li>
+                                        <li><a href="/executive-members/2023-2025">Executive Committee 2023-2025</a>
+                                        </li>
+                                        <li><a href="/executive-members/2021-2023">Executive Committee 2021-2023</a>
+                                        </li>
+                                        <li><a href="/executive-members/2019-2021">Executive Committee 2019-2021</a>
+                                        </li>
+
                                     </ul>
                                 </li>
 
@@ -140,7 +144,8 @@
                     <div class="social-links">
                         @if(!empty($settings['social_links']))
                         @foreach ($settings['social_links'] ?? [] as $social)
-                        <a href="{{ $social['url'] }}"><i class="fab fa-{{ \Illuminate\Support\Str::lower($social['label']) }}"></i></a>
+                        <a href="{{ $social['url'] }}"><i
+                                class="fab fa-{{ \Illuminate\Support\Str::lower($social['label']) }}"></i></a>
                         @endforeach
                         @endif
                         {{-- <a href="#"><i class="fab fa-twitter"></i></a>
@@ -154,8 +159,12 @@
             </div>
         </div>
     </footer>
+    @yield('scripts')
+    @stack('login')
+
     <script src="{{ asset('frontend/assets/js/script.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/members.js') }}"></script>
+    {{-- <script src="{{ asset('frontend/assets/js/single-event.js') }}"></script> --}}
     <script src="{{ asset('frontend/assets/js/past-president.js') }}"></script>
     <script src="{{ asset('frontend/assets/js/executive-members.js') }}"></script>
 
