@@ -6,8 +6,8 @@
     <section class="hero-slider">
         <div class="slider-container">
             @if(!empty($homepage_banners))
-            @foreach ($homepage_banners as $banner)
-            <div class="slide">
+            @foreach ($homepage_banners as $index=>$banner)
+            <div class="slide {{ $index === 0 ? 'active' : '' }}">
                
                 <img class="hero-image"
                     src="{{ !empty($banner['image']) ? asset('storage/' . $banner['image']) : asset('frontend/assets/images/juaan-logo.jpg') }}"
