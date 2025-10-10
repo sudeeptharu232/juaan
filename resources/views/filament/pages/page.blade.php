@@ -16,7 +16,7 @@
                 <div class="card-content">
                     <div class="slide-content">
                         <h2>{{ $banner['title'] ?? ''}}</h2>
-                        <p>{{ $banner['description'] ?? ''}}
+                        <p style="color: white">{{ $banner['description'] ?? ''}}
                         </p>
                     </div>
                 </div>
