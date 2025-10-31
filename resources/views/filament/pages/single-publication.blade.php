@@ -87,5 +87,5 @@
 
         <!-- partners block -->
     </main>
-
+  
 @endsection
